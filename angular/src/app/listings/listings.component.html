@@ -1,0 +1,237 @@
+@let f = filters();
+<div class="listings-page">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0 me-auto">{{ '::Menu:Listings' | abpLocalization }}</h1>
+
+    <select
+      class="form-select form-select-sm w-auto"
+      [attr.aria-label]="'::Sort:Label' | abpLocalization"
+      [ngModel]="f.sort"
+      (ngModelChange)="setSort($event)"
+    >
+      @for (s of sortings; track s.value) {
+        <option [value]="s.value">{{ s.key | abpLocalization }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn btn-sm btn-outline-secondary d-lg-none" (click)="showFilters.set(!showFilters())">
+      <i class="fa-solid fa-filter"></i> {{ '::Filter:Title' | abpLocalization }}
+      @if (activeFilterCount()) {
+        <span class="badge text-bg-primary">{{ activeFilterCount() }}</span>
+      }
+    </button>
+
+    @if (canAddByLink) {
+      <a class="btn btn-sm btn-primary" routerLink="/listings/add">
+        <i class="fa-solid fa-link"></i> {{ '::Menu:AddByLink' | abpLocalization }}
+      </a>
+    }
+  </div>
+
+  <div class="row g-3">
+    <!-- Filters -->
+    <aside class="col-lg-3" [class.d-none]="!showFilters()" [class.d-lg-block]="true">
+      <form class="card card-body filters" (ngSubmit)="apply()">
+        <div class="mb-3">
+          <label class="form-label" for="q">{{ '::Filter:Search' | abpLocalization }}</label>
+          <input id="q" name="q" class="form-control" type="search" [(ngModel)]="draft.q"
+                 [placeholder]="'::Filter:SearchPlaceholder' | abpLocalization" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="priceMax">{{ '::Filter:Price' | abpLocalization }}</label>
+          <!-- Stacked: a 7-digit price does not fit in half the filter column. -->
+          <input id="priceMin" name="priceMin" class="form-control form-control-sm mb-1" type="number" min="0" step="5000"
+                 [(ngModel)]="draft.priceMin" [placeholder]="'::Filter:From' | abpLocalization" />
+          <input id="priceMax" name="priceMax" class="form-control form-control-sm" type="number" min="0" step="5000"
+                 [(ngModel)]="draft.priceMax" [placeholder]="'::Filter:To' | abpLocalization" />
+          @if (budget && draft.priceMax !== budget) {
+            <button type="button" class="btn btn-link btn-sm p-0" (click)="useBudget()">
+              {{ '::Filter:UseBudget' | abpLocalization }} ({{ budget | egp }})
+            </button>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="make">{{ '::Listing:Make' | abpLocalization }}</label>
+          <select id="make" name="make" class="form-select form-select-sm" [ngModel]="draft.make" (ngModelChange)="onMakeChange($event)">
+            <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+            @for (m of makes(); track m.id) {
+              <option [ngValue]="m.nameEn">{{ lookups.name(m) }}</option>
+            }
+          </select>
+        </div>
+
+        @if (models().length) {
+          <div class="mb-3">
+            <label class="form-label" for="model">{{ '::Listing:Model' | abpLocalization }}</label>
+            <select id="model" name="model" class="form-select form-select-sm" [(ngModel)]="draft.model">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              @for (m of models(); track m.id) {
+                <option [ngValue]="m.nameEn">{{ lookups.name(m) }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="yearMin">{{ '::Listing:Year' | abpLocalization }}</label>
+          <div class="input-group input-group-sm">
+            <input id="yearMin" name="yearMin" class="form-control" type="number" min="1950" max="2100"
+                   [(ngModel)]="draft.yearMin" [placeholder]="'::Filter:From' | abpLocalization" />
+            <input id="yearMax" name="yearMax" class="form-control" type="number" min="1950" max="2100"
+                   [(ngModel)]="draft.yearMax" [placeholder]="'::Filter:To' | abpLocalization" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="kmMax">{{ '::Filter:KmMax' | abpLocalization }}</label>
+          <input id="kmMax" name="kmMax" class="form-control form-control-sm" type="number" min="0" step="10000" [(ngModel)]="draft.kmMax" />
+        </div>
+
+        <div class="mb-3">
+          <span class="form-label d-block">{{ '::Listing:Governorate' | abpLocalization }}</span>
+          <div class="governorate-list">
+            @for (g of governorates(); track g.id) {
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [id]="'gov' + g.id" [name]="'gov' + g.id"
+                       [ngModel]="draft.gov.includes(g.id)" (ngModelChange)="toggleGovernorate(g.id, $event)" />
+                <label class="form-check-label" [for]="'gov' + g.id">{{ lookups.name(g) }}</label>
+              </div>
+            }
+          </div>
+        </div>
+
+        @if (cities().length) {
+          <div class="mb-3">
+            <label class="form-label" for="city">{{ '::Listing:City' | abpLocalization }}</label>
+            <select id="city" name="city" class="form-select form-select-sm" [(ngModel)]="draft.city">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              @for (c of cities(); track c.id) {
+                <option [ngValue]="c.id">{{ lookups.name(c) }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label" for="trans">{{ '::Listing:Transmission' | abpLocalization }}</label>
+            <select id="trans" name="trans" class="form-select form-select-sm" [(ngModel)]="draft.trans">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              @for (t of transmissions; track t) {
+                <option [ngValue]="t">{{ '::Enum:TransmissionType.' + TransmissionType[t] | abpLocalization }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="fuel">{{ '::Listing:Fuel' | abpLocalization }}</label>
+            <select id="fuel" name="fuel" class="form-select form-select-sm" [(ngModel)]="draft.fuel">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              @for (x of fuels; track x) {
+                <option [ngValue]="x">{{ '::Enum:FuelType.' + FuelType[x] | abpLocalization }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="seller">{{ '::Listing:Seller' | abpLocalization }}</label>
+            <select id="seller" name="seller" class="form-select form-select-sm" [(ngModel)]="draft.seller">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              @for (s of sellers; track s) {
+                <option [ngValue]="s">{{ '::Enum:SellerType.' + SellerType[s] | abpLocalization }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label" for="newDays">{{ '::Filter:NewWithin' | abpLocalization }}</label>
+            <select id="newDays" name="newDays" class="form-select form-select-sm" [(ngModel)]="draft.newDays">
+              <option [ngValue]="undefined">{{ '::Filter:Any' | abpLocalization }}</option>
+              <option [ngValue]="1">{{ '::Filter:Days1' | abpLocalization }}</option>
+              <option [ngValue]="7">{{ '::Filter:Days7' | abpLocalization }}</option>
+              <option [ngValue]="30">{{ '::Filter:Days30' | abpLocalization }}</option>
+            </select>
+          </div>
+        </div>
+
+        @if (sources().length) {
+          <div class="mb-3">
+            <span class="form-label d-block">{{ '::Listing:Source' | abpLocalization }}</span>
+            @for (s of sources(); track s.id) {
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" [id]="'src' + s.id" [name]="'src' + s.id"
+                       [ngModel]="draft.src.includes(s.id)" (ngModelChange)="toggleSource(s.id, $event)" />
+                <label class="form-check-label" [for]="'src' + s.id">{{ s.name }}</label>
+              </div>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="status">{{ '::Listing:Status' | abpLocalization }}</label>
+          <select id="status" name="status" class="form-select form-select-sm" [(ngModel)]="draft.status">
+            @for (s of statuses; track s) {
+              <option [ngValue]="s">{{ '::Enum:ListingStatus.' + ListingStatus[s] | abpLocalization }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-check form-switch mb-1">
+          <input class="form-check-input" type="checkbox" id="dropped" name="dropped" [(ngModel)]="draft.dropped" />
+          <label class="form-check-label" for="dropped">{{ '::Filter:PriceDropped' | abpLocalization }}</label>
+        </div>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" id="fav" name="fav" [(ngModel)]="draft.fav" />
+          <label class="form-check-label" for="fav">{{ '::Filter:FavoritesOnly' | abpLocalization }}</label>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1">{{ '::Filter:Apply' | abpLocalization }}</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="reset()">{{ '::Filter:Reset' | abpLocalization }}</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Results -->
+    <section class="col-lg-9">
+      <div class="d-flex align-items-center gap-2 mb-2 small text-muted">
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm" role="status"></span>
+        }
+        <span>{{ '::Listing:Count' | abpLocalization: result().totalCount.toString() }}</span>
+        @if (f.priceMax) {
+          <span class="badge text-bg-light">{{ '::Filter:Price' | abpLocalization }} ≤ {{ f.priceMax | egp }}</span>
+        }
+      </div>
+
+      @if (!loading() && result().items.length === 0) {
+        <div class="card card-body text-center text-muted py-5">
+          <i class="fa-solid fa-magnifying-glass fa-2x mb-2"></i>
+          <p class="mb-2">{{ '::Listing:NoneFound' | abpLocalization }}</p>
+          @if (activeFilterCount()) {
+            <button type="button" class="btn btn-link" (click)="reset()">{{ '::Filter:Reset' | abpLocalization }}</button>
+          }
+        </div>
+      }
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+        @for (l of result().items; track l.id) {
+          <div class="col">
+            <app-listing-card [listing]="l" (favoriteChanged)="onFavoriteChanged(l, $event)" />
+          </div>
+        }
+      </div>
+
+      @if (pageCount() > 1) {
+        <nav class="d-flex justify-content-center align-items-center gap-2 mt-4" [attr.aria-label]="'::Pager:Label' | abpLocalization">
+          <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="f.page <= 1" (click)="goToPage(f.page - 1)">
+            {{ '::Pager:Previous' | abpLocalization }}
+          </button>
+          <span class="small">{{ '::Pager:PageOf' | abpLocalization: f.page.toString() : pageCount().toString() }}</span>
+          <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="f.page >= pageCount()" (click)="goToPage(f.page + 1)">
+            {{ '::Pager:Next' | abpLocalization }}
+          </button>
+        </nav>
+      }
+    </section>
+  </div>
+</div>

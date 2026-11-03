@@ -1,10 +1,38 @@
 import { authGuard, permissionGuard } from '@abp/ng.core';
 import { Routes } from '@angular/router';
+
 export const APP_ROUTES: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    loadComponent: () => import('./home/home.component').then(c => c.HomeComponent),
+    redirectTo: 'listings',
+  },
+  {
+    path: 'listings',
+    canActivate: [authGuard, permissionGuard],
+    data: { requiredPolicy: 'CarRadar.Listings' },
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./listings/listings.component').then(c => c.ListingsComponent),
+      },
+      {
+        path: 'add',
+        canActivate: [permissionGuard],
+        data: { requiredPolicy: 'CarRadar.Listings.CreateManual' },
+        loadComponent: () => import('./listings/add-listing.component').then(c => c.AddListingComponent),
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./listings/listing-detail.component').then(c => c.ListingDetailComponent),
+      },
+    ],
+  },
+  {
+    path: 'sources',
+    canActivate: [authGuard, permissionGuard],
+    data: { requiredPolicy: 'CarRadar.Sources.Manage' },
+    loadComponent: () => import('./sources/sources.component').then(c => c.SourcesComponent),
   },
   {
     path: 'account',

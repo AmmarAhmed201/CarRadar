@@ -8,7 +8,7 @@ import { LoaderBarComponent } from '@abp/ng.theme.shared';
     <abp-loader-bar />
     <abp-dynamic-layout />
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.Default,
   imports: [LoaderBarComponent, DynamicLayoutComponent],
 })
 export class AppComponent {}

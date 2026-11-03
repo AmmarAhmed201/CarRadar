@@ -66,9 +66,9 @@
       { "en": "Cielo", "ar": "سيلو", "aliases": [] }
     ]},
     { "en": "Renault", "ar": "رينو", "aliases": ["رينوه"], "models": [
-      { "en": "Logan", "titleSafe": false, "ar": "لوجان", "aliases": [] },
+      { "en": "Logan", "titleSafe": false, "ar": "لوجان", "aliases": ["لوجن"] },
       { "en": "Megane", "ar": "ميجان", "aliases": [] },
-      { "en": "Fluence", "ar": "فلوانس", "aliases": ["فلونس"] },
+      { "en": "Fluence", "ar": "فلوانس", "aliases": ["فلونس", "فلوينس"] },
       { "en": "Duster", "ar": "داستر", "aliases": [] },
       { "en": "Sandero", "ar": "ساندرو", "aliases": ["سانديرو", "Sandero Stepway", "Stepway"] },
       { "en": "Clio", "ar": "كليو", "aliases": [] },
@@ -220,6 +220,7 @@
       { "en": "C-Class", "ar": "سي كلاس", "aliases": ["C Class", "C180", "C200", "C 180", "C 200"] },
       { "en": "E-Class", "ar": "إي كلاس", "aliases": ["E Class", "E200", "E180", "E 200", "E 180"] },
       { "en": "A-Class", "ar": "إيه كلاس", "aliases": ["A Class", "A200", "A 200"] },
+      { "en": "B-Class", "ar": "بي كلاس", "aliases": ["B Class", "B200", "B 200", "B180", "B 180", "ب 200", "ب 180"] },
       { "en": "GLA", "ar": "GLA", "aliases": [] },
       { "en": "GLC", "ar": "GLC", "aliases": [] }
     ]},
@@ -243,6 +244,13 @@
     { "en": "Jetour", "ar": "جيتور", "aliases": [], "models": [
       { "en": "X70", "ar": "X70", "aliases": [] },
       { "en": "Dashing", "titleSafe": false, "ar": "داشينج", "aliases": [] }
+    ]},
+    { "en": "Land Rover", "ar": "لاند روفر", "aliases": ["لاندروفر"], "models": [
+      { "en": "Range Rover Sport", "ar": "رانج روفر سبورت", "aliases": [] },
+      { "en": "Range Rover Evoque", "ar": "رانج روفر إيفوك", "aliases": ["Evoque", "ايفوك", "إيفوك"] },
+      { "en": "Range Rover", "ar": "رانج روفر", "aliases": ["رنج روفر"] },
+      { "en": "Discovery", "ar": "ديسكفري", "aliases": ["ديسكافري"] },
+      { "en": "Defender", "ar": "ديفندر", "aliases": [] }
     ]}
   ]
 }

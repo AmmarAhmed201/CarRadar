@@ -16,6 +16,8 @@ namespace CarRadar.Scraping.Adapters.Biddex;
 /// Walks biddex.com/ar/cars/used?page=N for ad links, then reads each ad's page for its JSON-LD.
 /// About 12 ads per result page, so a full run is roughly (ads / 12) + ads requests at 2–5 s each.
 /// </summary>
+// ABP only exposes interfaces named after the class by default; the runner asks for every IListingSourceAdapter.
+[ExposeServices(typeof(IListingSourceAdapter), typeof(BiddexAdapter))]
 public class BiddexAdapter : IListingSourceAdapter, ITransientDependency
 {
     private readonly IPoliteHttpClient _http;

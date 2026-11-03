@@ -76,6 +76,12 @@ public class LookupIndexTests
     [InlineData(null, null, "بيجو 301 للبيع", "Peugeot", "301")]
     [InlineData(null, null, "Mercedes C180 2012", "Mercedes-Benz", "C-Class")]
     [InlineData(null, null, "جيب شيروكي 2008", "Jeep", "Cherokee")]  // the model exists under one make only
+    // Spellings seen on Biddex (2026-11-03).
+    [InlineData("رينو", "فلوينس", null, "Renault", "Fluence")]
+    [InlineData("رينو", "لوجن", null, "Renault", "Logan")]
+    [InlineData(" مرسيدس بنز ", "ب 200", null, "Mercedes-Benz", "B-Class")]
+    [InlineData(" لاند روفر ", null, "لاند روفر  رانج روفر 2016 لاكشري أسود أوتوماتيك", "Land Rover", "Range Rover")]
+    [InlineData("شيري", "تيجو 3", null, "Chery", "Tiggo")]
     public void Vehicle_resolves_make_and_model(string? make, string? model, string? title, string expectedMake, string expectedModel)
     {
         var match = TestLookups.Vehicles.Match(make, model, title);

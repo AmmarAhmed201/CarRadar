@@ -1,0 +1,130 @@
+<div class="row justify-content-center">
+  <div class="col-xl-8 col-lg-10">
+    <h1 class="h3 mb-1">{{ '::Menu:AddByLink' | abpLocalization }}</h1>
+    <p class="text-muted">{{ '::AddByLink:Intro' | abpLocalization }}</p>
+
+    <form #form="ngForm" class="card card-body" (ngSubmit)="save(form)" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="url">{{ '::AddByLink:Url' | abpLocalization }} *</label>
+        <input id="url" name="url" type="url" class="form-control" dir="ltr" required maxlength="2048"
+               pattern="https?://.+" placeholder="https://www.facebook.com/marketplace/item/…"
+               #url="ngModel" [ngModel]="model.sourceUrl" (ngModelChange)="onUrlChange($event)"
+               [class.is-invalid]="url.invalid && url.touched" />
+        <div class="invalid-feedback">{{ '::AddByLink:UrlInvalid' | abpLocalization }}</div>
+        @if (isFacebook()) {
+          <div class="form-text"><i class="fa-brands fa-facebook"></i> {{ '::AddByLink:FacebookHint' | abpLocalization }}</div>
+        }
+      </div>
+
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="price">{{ '::Listing:Price' | abpLocalization }}</label>
+          <div class="input-group">
+            <input id="price" name="price" type="number" class="form-control" min="1" step="1000" [(ngModel)]="model.price" />
+            <span class="input-group-text">{{ '::Unit:Egp' | abpLocalization }}</span>
+          </div>
+          @if (model.price) {
+            <div class="form-text">{{ model.price | egp }}</div>
+          }
+          <div class="form-check mt-1">
+            <input id="neg" name="neg" type="checkbox" class="form-check-input" [(ngModel)]="model.isNegotiable" />
+            <label class="form-check-label" for="neg">{{ '::Listing:Negotiable' | abpLocalization }}</label>
+          </div>
+        </div>
+
+        <div class="col-sm-6">
+          <label class="form-label" for="title">{{ '::AddByLink:Title' | abpLocalization }}</label>
+          <input id="title" name="title" class="form-control" maxlength="512" [(ngModel)]="model.title" />
+        </div>
+
+        <div class="col-sm-6">
+          <label class="form-label" for="make">{{ '::Listing:Make' | abpLocalization }}</label>
+          <input id="make" name="make" class="form-control" maxlength="64" list="makes"
+                 [ngModel]="model.make" (ngModelChange)="onMakeChange($event)" />
+          <datalist id="makes">
+            @for (m of makes(); track m.id) {
+              <option [value]="m.nameEn">{{ m.nameAr }}</option>
+            }
+          </datalist>
+        </div>
+
+        <div class="col-sm-6">
+          <label class="form-label" for="model">{{ '::Listing:Model' | abpLocalization }}</label>
+          <input id="model" name="model" class="form-control" maxlength="64" list="models" [(ngModel)]="model.model" />
+          <datalist id="models">
+            @for (m of models(); track m.id) {
+              <option [value]="m.nameEn">{{ m.nameAr }}</option>
+            }
+          </datalist>
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="year">{{ '::Listing:Year' | abpLocalization }}</label>
+          <input id="year" name="year" type="number" class="form-control" min="1950" [max]="maxYear"
+                 #year="ngModel" [(ngModel)]="model.year" [class.is-invalid]="year.invalid && year.touched" />
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="km">{{ '::Listing:Kilometers' | abpLocalization }}</label>
+          <input id="km" name="km" type="number" class="form-control" min="0" max="2000000" step="1000" [(ngModel)]="model.kilometers" />
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="trans">{{ '::Listing:Transmission' | abpLocalization }}</label>
+          <select id="trans" name="trans" class="form-select" [(ngModel)]="model.transmission">
+            <option [ngValue]="undefined">—</option>
+            @for (t of transmissions; track t) {
+              <option [ngValue]="t">{{ '::Enum:TransmissionType.' + TransmissionType[t] | abpLocalization }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="fuel">{{ '::Listing:Fuel' | abpLocalization }}</label>
+          <select id="fuel" name="fuel" class="form-select" [(ngModel)]="model.fuelType">
+            <option [ngValue]="undefined">—</option>
+            @for (x of fuels; track x) {
+              <option [ngValue]="x">{{ '::Enum:FuelType.' + FuelType[x] | abpLocalization }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="gov">{{ '::Listing:Governorate' | abpLocalization }}</label>
+          <select id="gov" name="gov" class="form-select" [ngModel]="model.governorateId" (ngModelChange)="onGovernorateChange($event)">
+            <option [ngValue]="undefined">—</option>
+            @for (g of governorates(); track g.id) {
+              <option [ngValue]="g.id">{{ lookups.name(g) }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-sm-4">
+          <label class="form-label" for="city">{{ '::Listing:City' | abpLocalization }}</label>
+          <select id="city" name="city" class="form-select" [(ngModel)]="model.cityId" [disabled]="!cities().length">
+            <option [ngValue]="undefined">—</option>
+            @for (c of cities(); track c.id) {
+              <option [ngValue]="c.id">{{ lookups.name(c) }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label" for="note">{{ '::Note:Title' | abpLocalization }}</label>
+          <textarea id="note" name="note" class="form-control" rows="2" maxlength="4000" [(ngModel)]="model.note"
+                    [placeholder]="'::Note:Placeholder' | abpLocalization"></textarea>
+        </div>
+      </div>
+
+      <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-circle-info"></i> {{ '::AddByLink:OnlyWhatYouType' | abpLocalization }}</p>
+
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+          {{ 'AbpUi::Save' | abpLocalization }}
+        </button>
+        <a routerLink="/listings" class="btn btn-outline-secondary">{{ 'AbpUi::Cancel' | abpLocalization }}</a>
+      </div>
+    </form>
+  </div>
+</div>

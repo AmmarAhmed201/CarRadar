@@ -1,0 +1,146 @@
+<div class="d-flex align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0 me-auto">{{ '::Menu:Sources' | abpLocalization }}</h1>
+  <button type="button" class="btn btn-sm btn-outline-secondary" (click)="refresh()">
+    <i class="fa-solid fa-rotate"></i> {{ '::Refresh' | abpLocalization }}
+  </button>
+</div>
+
+<p class="text-muted small">{{ '::Sources:Intro' | abpLocalization }}</p>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-4">
+  @for (s of sources(); track s.id) {
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-header d-flex align-items-center gap-2">
+          <strong class="me-auto">{{ s.name }}</strong>
+          @if (!s.adapterEnabled) {
+            <span class="badge text-bg-secondary" [title]="'::Sources:AdapterOffHint' | abpLocalization: s.name">
+              {{ '::Sources:AdapterOff' | abpLocalization }}
+            </span>
+          } @else if (!s.isEnabled) {
+            <span class="badge text-bg-secondary">{{ '::Sources:Disabled' | abpLocalization }}</span>
+          } @else {
+            <span class="badge text-bg-primary">{{ '::Sources:Scheduled' | abpLocalization }}</span>
+          }
+        </div>
+        <div class="card-body small">
+          <div class="text-truncate mb-2" dir="ltr">
+            <a [href]="s.baseUrl" target="_blank" rel="noopener noreferrer">{{ s.baseUrl }}</a>
+          </div>
+
+          @if (editingId() === s.id) {
+            <form (ngSubmit)="save(s)">
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" [id]="'en' + s.id" name="isEnabled" [(ngModel)]="edit.isEnabled" />
+                <label class="form-check-label" [for]="'en' + s.id">{{ '::Sources:Enabled' | abpLocalization }}</label>
+              </div>
+              <label class="form-label" [for]="'cron' + s.id">{{ '::Sources:Cron' | abpLocalization }}</label>
+              <input class="form-control form-control-sm mb-1" dir="ltr" [id]="'cron' + s.id" name="cron" required maxlength="64"
+                     [(ngModel)]="edit.cronExpression" />
+              <div class="form-text mb-2">{{ '::Sources:CronHint' | abpLocalization }}</div>
+              <label class="form-label" [for]="'pages' + s.id">{{ '::Sources:MaxPages' | abpLocalization }}</label>
+              <input class="form-control form-control-sm mb-3" type="number" min="1" max="500" [id]="'pages' + s.id" name="pages"
+                     required [(ngModel)]="edit.maxPages" />
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-sm btn-primary" [disabled]="busy()">{{ 'AbpUi::Save' | abpLocalization }}</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="editingId.set(null)">
+                  {{ 'AbpUi::Cancel' | abpLocalization }}
+                </button>
+              </div>
+            </form>
+          } @else {
+            <dl class="row mb-2">
+              <dt class="col-6">{{ '::Sources:Cron' | abpLocalization }}</dt>
+              <dd class="col-6" dir="ltr"><code>{{ s.cronExpression }}</code></dd>
+              <dt class="col-6">{{ '::Sources:MaxPages' | abpLocalization }}</dt>
+              <dd class="col-6">{{ s.maxPages | num }}</dd>
+              <dt class="col-6">{{ '::Sources:Strategy' | abpLocalization }}</dt>
+              <dd class="col-6">{{ '::Enum:SourceStrategy.' + SourceStrategy[s.strategy] | abpLocalization }}</dd>
+              <dt class="col-6">{{ '::Sources:LastRun' | abpLocalization }}</dt>
+              <dd class="col-6">
+                @if (s.lastRunAt) {
+                  {{ s.lastRunAt | cairoDate: true }}
+                  @if (s.lastStatus != null) {
+                    <span class="badge {{ statusClass(s.lastStatus) }}">{{ '::Enum:ScrapeRunStatus.' + ScrapeRunStatus[s.lastStatus] | abpLocalization }}</span>
+                  }
+                } @else {
+                  {{ '::Sources:Never' | abpLocalization }}
+                }
+              </dd>
+            </dl>
+            @if (s.lastError) {
+              <div class="alert alert-warning small py-1 px-2 mb-2 text-break">{{ s.lastError }}</div>
+            }
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-primary" (click)="runNow(s)" [disabled]="!s.adapterEnabled">
+                <i class="fa-solid fa-play"></i> {{ '::Sources:RunNow' | abpLocalization }}
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="startEdit(s)">
+                <i class="fa-solid fa-pen"></i> {{ 'AbpUi::Edit' | abpLocalization }}
+              </button>
+              <button type="button" class="btn btn-sm btn-link" (click)="filterRuns(s.id)">{{ '::Sources:ShowRuns' | abpLocalization }}</button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="card">
+  <div class="card-header d-flex align-items-center gap-2">
+    <span class="me-auto">{{ '::Sources:RunLog' | abpLocalization }}</span>
+    @if (runsSource()) {
+      <button type="button" class="btn btn-sm btn-link" (click)="filterRuns(undefined)">{{ '::Sources:AllSources' | abpLocalization }}</button>
+    }
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover mb-0 align-middle small">
+      <thead>
+        <tr>
+          <th>{{ '::Listing:Source' | abpLocalization }}</th>
+          <th>{{ '::Runs:Started' | abpLocalization }}</th>
+          <th>{{ '::Runs:Status' | abpLocalization }}</th>
+          <th class="text-end">{{ '::Runs:Pages' | abpLocalization }}</th>
+          <th class="text-end">{{ '::Runs:Found' | abpLocalization }}</th>
+          <th class="text-end">{{ '::Runs:New' | abpLocalization }}</th>
+          <th class="text-end">{{ '::Runs:PriceChanged' | abpLocalization }}</th>
+          <th class="text-end">{{ '::Runs:Removed' | abpLocalization }}</th>
+          <th>{{ '::Runs:Message' | abpLocalization }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of runs().items; track r.id) {
+          <tr>
+            <td>{{ r.sourceName }}</td>
+            <td class="text-nowrap">
+              {{ r.startedAt | cairoDate: true }}
+              @if (r.triggeredManually) { <i class="fa-solid fa-hand-pointer text-muted" [title]="'::Runs:Manual' | abpLocalization"></i> }
+              @if (duration(r); as d) { <span class="text-muted">· {{ d }}</span> }
+            </td>
+            <td><span class="badge {{ statusClass(r.status) }}">{{ '::Enum:ScrapeRunStatus.' + ScrapeRunStatus[r.status] | abpLocalization }}</span></td>
+            <td class="text-end">{{ r.pagesFetched | num }}</td>
+            <td class="text-end">{{ r.listingsFound | num }}</td>
+            <td class="text-end">{{ r.newCount | num }}</td>
+            <td class="text-end">{{ r.priceChangedCount | num }}</td>
+            <td class="text-end">{{ r.removedCount | num }}</td>
+            <td class="text-break run-message">{{ r.errorMessage }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="9" class="text-center text-muted py-3">{{ '::Runs:None' | abpLocalization }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (runsPageCount() > 1) {
+    <div class="card-footer d-flex justify-content-center align-items-center gap-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="runsPage() <= 1" (click)="goToRunsPage(runsPage() - 1)">
+        {{ '::Pager:Previous' | abpLocalization }}
+      </button>
+      <span class="small">{{ '::Pager:PageOf' | abpLocalization: runsPage().toString() : runsPageCount().toString() }}</span>
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="runsPage() >= runsPageCount()" (click)="goToRunsPage(runsPage() + 1)">
+        {{ '::Pager:Next' | abpLocalization }}
+      </button>
+    </div>
+  }
+</div>

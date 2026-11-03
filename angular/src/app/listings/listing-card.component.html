@@ -1,0 +1,87 @@
+@let l = listing();
+<div class="card h-100 listing-card" [class.listing-card--gone]="l.status !== ListingStatus.Active">
+  <a class="listing-card__image" [routerLink]="['/listings', l.id]">
+    @if (l.imageUrl && !imageFailed()) {
+      <img [src]="l.imageUrl" [alt]="heading() ?? ''" loading="lazy" referrerpolicy="no-referrer" (error)="imageFailed.set(true)" />
+    } @else {
+      <span class="listing-card__no-image"><i class="fa-solid fa-car-side"></i></span>
+    }
+    <span class="badge text-bg-light listing-card__source">{{ l.sourceName }}</span>
+    @if (l.status !== ListingStatus.Active) {
+      <span class="badge text-bg-secondary listing-card__status">{{ '::Enum:ListingStatus.' + ListingStatus[l.status] | abpLocalization }}</span>
+    }
+  </a>
+
+  <button
+    type="button"
+    class="btn btn-sm listing-card__fav"
+    [class.is-on]="isFavorite()"
+    [disabled]="favoriteBusy()"
+    [attr.aria-pressed]="isFavorite()"
+    [title]="(isFavorite() ? '::Favorite:Remove' : '::Favorite:Add') | abpLocalization"
+    (click)="toggleFavorite($event)"
+  >
+    <i [class]="isFavorite() ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+  </button>
+
+  <div class="card-body d-flex flex-column gap-1">
+    <a class="listing-card__title" [routerLink]="['/listings', l.id]">
+      {{ heading() ?? ('::Listing:Untitled' | abpLocalization) }}
+    </a>
+    @if (l.title && heading() !== l.title) {
+      <div class="small text-muted text-truncate" [title]="l.title">{{ l.title }}</div>
+    }
+
+    <div class="listing-card__price">
+      @if (l.price != null) {
+        <span class="fw-bold">{{ l.price | egp }}</span>
+        @if (l.isNegotiable) {
+          <span class="badge text-bg-info ms-1">{{ '::Listing:Negotiable' | abpLocalization }}</span>
+        }
+        @if (priceDrop(); as drop) {
+          <span class="badge text-bg-success ms-1" [title]="('::Listing:WasPrice' | abpLocalization) + ' ' + (l.previousPrice | egp)">
+            <i class="fa-solid fa-arrow-down"></i> {{ drop | egp }}
+          </span>
+        }
+      } @else if (l.priceText) {
+        <span class="text-muted" [title]="'::Listing:UnparsedHint' | abpLocalization">
+          {{ '::Listing:PriceUnclear' | abpLocalization }}: «{{ l.priceText }}»
+        </span>
+      } @else {
+        <span class="text-muted">{{ '::Listing:NoPrice' | abpLocalization }}</span>
+      }
+    </div>
+
+    <ul class="list-inline small text-muted mb-0">
+      <li class="list-inline-item">
+        <i class="fa-solid fa-gauge-high"></i>
+        @if (l.kilometers != null) {
+          {{ l.kilometers | num }} {{ '::Unit:Km' | abpLocalization }}
+        } @else if (l.kilometersText) {
+          «{{ l.kilometersText }}»
+        } @else {
+          —
+        }
+      </li>
+      @if (l.transmission != null) {
+        <li class="list-inline-item">
+          <i class="fa-solid fa-gears"></i>
+          {{ '::Enum:TransmissionType.' + TransmissionType[l.transmission] | abpLocalization }}
+        </li>
+      }
+      <li class="list-inline-item">
+        <i class="fa-solid fa-location-dot"></i>
+        {{ place() ?? l.locationText ?? '—' }}
+      </li>
+    </ul>
+
+    <div class="mt-auto pt-2 d-flex align-items-center justify-content-between gap-2">
+      <span class="small text-muted" [title]="'::Listing:FirstSeen' | abpLocalization">
+        <i class="fa-regular fa-clock"></i> {{ l.firstSeenAt | cairoDate }}
+      </span>
+      <a class="btn btn-sm btn-outline-primary" [href]="l.sourceUrl" target="_blank" rel="noopener noreferrer nofollow">
+        {{ '::Listing:OpenOriginal' | abpLocalization }} <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </div>
+</div>
