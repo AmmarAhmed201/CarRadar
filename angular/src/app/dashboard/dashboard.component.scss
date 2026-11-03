@@ -1,0 +1,45 @@
+:host {
+  /* Chart tokens: categorical slot 1, recessive text and grid; restepped for dark mode, not flipped. */
+  --chart-series-1: #2a78d6;
+  --chart-text-secondary: #52514e;
+  --chart-grid: #e6e5e1;
+  --chart-surface: #fcfcfb;
+  display: block;
+}
+
+:host-context(.lpx-theme-dark),
+:host-context(.lpx-theme-dim) {
+  --chart-series-1: #3987e5;
+  --chart-text-secondary: #c3c2b7;
+  --chart-grid: #383835;
+  --chart-surface: #1a1a19;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+
+  &--link:hover {
+    border-color: var(--bs-primary);
+  }
+}
+
+.stat__label {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+.stat__value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.chart-table {
+  max-height: 240px;
+  overflow-y: auto;
+}

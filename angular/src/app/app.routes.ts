@@ -5,7 +5,9 @@ export const APP_ROUTES: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'listings',
+    canActivate: [authGuard, permissionGuard],
+    data: { requiredPolicy: 'CarRadar.Dashboard' },
+    loadComponent: () => import('./dashboard/dashboard.component').then(c => c.DashboardComponent),
   },
   {
     path: 'listings',

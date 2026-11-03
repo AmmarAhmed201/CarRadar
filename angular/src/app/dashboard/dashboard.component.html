@@ -1,0 +1,218 @@
+@if (failed()) {
+  <div class="card card-body text-center py-5">
+    <p>{{ '::Dashboard:LoadFailed' | abpLocalization }}</p>
+    <button type="button" class="btn btn-outline-primary" (click)="load()">{{ '::Refresh' | abpLocalization }}</button>
+  </div>
+} @else if (data(); as d) {
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0 me-auto">{{ '::Menu:Dashboard' | abpLocalization }}</h1>
+    <a class="btn btn-sm btn-primary" routerLink="/listings" [queryParams]="budgetQuery(d)">
+      {{ '::Dashboard:SeeWithinBudget' | abpLocalization }}
+    </a>
+  </div>
+
+  <!-- Headline numbers -->
+  <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-4">
+    <div class="col"><div class="card card-body stat">
+      <span class="stat__label">{{ '::Dashboard:Active' | abpLocalization }}</span>
+      <span class="stat__value">{{ d.activeCount | num }}</span>
+    </div></div>
+    <div class="col"><a class="card card-body stat stat--link" routerLink="/listings" [queryParams]="budgetQuery(d)">
+      <span class="stat__label">{{ '::Dashboard:WithinBudget' | abpLocalization: (d.budget | egp) ?? '' }}</span>
+      <span class="stat__value">{{ d.withinBudgetCount | num }}</span>
+    </a></div>
+    <div class="col"><a class="card card-body stat stat--link" routerLink="/listings" [queryParams]="{ new: 1, sort: 'newest' }">
+      <span class="stat__label">{{ '::Dashboard:New24h' | abpLocalization }}</span>
+      <span class="stat__value">{{ d.newLast24Hours | num }}</span>
+    </a></div>
+    <div class="col"><a class="card card-body stat stat--link" routerLink="/listings" [queryParams]="{ new: 7, sort: 'newest' }">
+      <span class="stat__label">{{ '::Dashboard:New7d' | abpLocalization }}</span>
+      <span class="stat__value">{{ d.newLast7Days | num }}</span>
+    </a></div>
+    <div class="col"><a class="card card-body stat stat--link" routerLink="/listings" [queryParams]="{ dropped: 1, sort: 'dropped' }">
+      <span class="stat__label">{{ '::Dashboard:Drops7d' | abpLocalization }}</span>
+      <span class="stat__value">{{ d.priceDropsLast7Days | num }}</span>
+    </a></div>
+    <div class="col"><div class="card card-body stat">
+      <span class="stat__label">{{ '::Dashboard:Removed7d' | abpLocalization }}</span>
+      <span class="stat__value">{{ d.removedLast7Days | num }}</span>
+    </div></div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header d-flex align-items-center">
+          <span class="me-auto">{{ '::Dashboard:NewPerDay' | abpLocalization }}</span>
+          <button type="button" class="btn btn-sm btn-link" (click)="showDayTable.set(!showDayTable())">
+            {{ (showDayTable() ? '::Dashboard:ShowChart' : '::Dashboard:ShowTable') | abpLocalization }}
+          </button>
+        </div>
+        <div class="card-body">
+          @if (showDayTable()) {
+            <div class="table-responsive chart-table">
+              <table class="table table-sm mb-0">
+                <tbody>
+                  @for (day of d.newPerDay.slice().reverse(); track day.date) {
+                    <tr><td>{{ day.date | cairoDate }}</td><td class="text-end">{{ day.count | num }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-new-per-day-chart [days]="d.newPerDay" [label]="'::Dashboard:NewPerDay' | abpLocalization" />
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header d-flex align-items-center">
+          <span class="me-auto">{{ '::Dashboard:PriceBands' | abpLocalization }}</span>
+          <button type="button" class="btn btn-sm btn-link" (click)="showBandTable.set(!showBandTable())">
+            {{ (showBandTable() ? '::Dashboard:ShowChart' : '::Dashboard:ShowTable') | abpLocalization }}
+          </button>
+        </div>
+        <div class="card-body">
+          @if (showBandTable()) {
+            <div class="table-responsive chart-table">
+              <table class="table table-sm mb-0">
+                <tbody>
+                  @for (b of d.priceBands; track b.from) {
+                    <tr>
+                      <td>{{ b.from | egp }} – {{ b.to != null ? (b.to | egp) : '…' }}</td>
+                      <td class="text-end">{{ b.count | num }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-price-bands-chart [bands]="d.priceBands" [label]="'::Dashboard:PriceBands' | abpLocalization" />
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <!-- Best value -->
+    <div class="col-xl-7">
+      <div class="card h-100">
+        <div class="card-header">
+          {{ '::Dashboard:BestValue' | abpLocalization }}
+          <div class="small text-muted">{{ '::Dashboard:BestValueHint' | abpLocalization: d.bestValueThresholdPercent.toString() }}</div>
+        </div>
+        <ul class="list-group list-group-flush">
+          @for (b of d.bestValues; track b.listing.id) {
+            <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+              <a class="me-auto fw-semibold" [routerLink]="['/listings', b.listing.id]">{{ name(b.listing) }}</a>
+              <span class="fw-bold">{{ b.listing.price | egp }}</span>
+              <span class="small text-muted">
+                {{ '::Dashboard:BelowMedian' | abpLocalization: (b.percentBelow | num) ?? '' : (b.medianPrice | egp) ?? '' : b.sampleSize.toString() }}
+              </span>
+              @if (b.isSuspicious) {
+                <span class="badge text-bg-warning" [title]="'::Dashboard:SuspiciousHint' | abpLocalization">
+                  <i class="fa-solid fa-triangle-exclamation"></i> {{ '::Dashboard:Suspicious' | abpLocalization }}
+                </span>
+              }
+              <a class="btn btn-sm btn-outline-primary" [href]="b.listing.sourceUrl" target="_blank" rel="noopener noreferrer nofollow"
+                 [title]="'::Listing:OpenOriginal' | abpLocalization">
+                {{ b.listing.sourceName }} <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </li>
+          } @empty {
+            <li class="list-group-item text-muted small">{{ '::Dashboard:NoBestValue' | abpLocalization }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Price drops -->
+    <div class="col-xl-5">
+      <div class="card h-100">
+        <div class="card-header">{{ '::Dashboard:RecentDrops' | abpLocalization }}</div>
+        <ul class="list-group list-group-flush">
+          @for (l of d.recentPriceDrops; track l.id) {
+            <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
+              <a class="me-auto" [routerLink]="['/listings', l.id]">{{ name(l) }}</a>
+              <span class="small text-muted text-decoration-line-through">{{ l.previousPrice | egp }}</span>
+              <span class="fw-bold text-success"><i class="fa-solid fa-arrow-down"></i> {{ l.price | egp }}</span>
+            </li>
+          } @empty {
+            <li class="list-group-item text-muted small">{{ '::Dashboard:NoDrops' | abpLocalization }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-xl-6">
+      <div class="card h-100">
+        <div class="card-header">{{ '::Dashboard:TopModels' | abpLocalization }}</div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>{{ '::Listing:Model' | abpLocalization }}</th>
+                <th class="text-end">{{ '::Runs:Found' | abpLocalization }}</th>
+                <th class="text-end">{{ '::Dashboard:Median' | abpLocalization }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of d.topModelsWithinBudget; track m.make + m.model) {
+                <tr>
+                  <td><a routerLink="/listings" [queryParams]="{ make: m.make, model: m.model, priceMax: d.budget, sort: 'price' }">{{ lookups.vehicle(m.make, m.model) }}</a></td>
+                  <td class="text-end">{{ m.count | num }}</td>
+                  <td class="text-end">{{ m.medianPrice | egp }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="text-muted small">{{ '::Listing:NoneFound' | abpLocalization }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-6">
+      <div class="card h-100">
+        <div class="card-header d-flex align-items-center">
+          <span class="me-auto">{{ '::Dashboard:Sources' | abpLocalization }}</span>
+          @if (canManageSources) {
+            <a class="btn btn-sm btn-link" routerLink="/sources">{{ '::Menu:Sources' | abpLocalization }}</a>
+          }
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>{{ '::Listing:Source' | abpLocalization }}</th>
+                <th class="text-end">{{ '::Dashboard:Active' | abpLocalization }}</th>
+                <th class="text-end">{{ '::Dashboard:New7d' | abpLocalization }}</th>
+                <th>{{ '::Sources:LastRun' | abpLocalization }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of d.sources; track s.id) {
+                @let h = health(s.lastStatus);
+                <tr [title]="s.lastError ?? ''">
+                  <td>{{ s.name }} @if (!s.isEnabled) { <span class="badge text-bg-light">{{ '::Sources:Disabled' | abpLocalization }}</span> }</td>
+                  <td class="text-end">{{ s.activeCount | num }}</td>
+                  <td class="text-end">{{ s.newLast7Days | num }}</td>
+                  <td class="small">
+                    <span [class]="h.css"><i class="fa-solid" [class]="h.icon"></i> {{ h.key | abpLocalization }}</span>
+                    @if (s.lastRunAt) { <span class="text-muted">· {{ s.lastRunAt | cairoDate: true }}</span> }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="text-center py-5"><span class="spinner-border" role="status"></span></div>
+}

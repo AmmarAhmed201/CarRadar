@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using CarRadar.Sources;
+using CarRadar.Timing;
 using Hangfire;
 using Microsoft.Extensions.Options;
 using Volo.Abp.DependencyInjection;
@@ -71,24 +72,5 @@ public class HangfireSourceScheduler : ISourceScheduler, ITransientDependency
         {
             await SyncAsync(source);
         }
-    }
-}
-
-public static class CairoTime
-{
-    /// <summary>Africa/Cairo, with the Windows id as a fallback for hosts without ICU time-zone data.</summary>
-    public static TimeZoneInfo Zone { get; } = Find();
-
-    private static TimeZoneInfo Find()
-    {
-        foreach (var id in new[] { SourceConsts.CairoTimeZoneId, "Egypt Standard Time" })
-        {
-            if (TimeZoneInfo.TryFindSystemTimeZoneById(id, out var zone))
-            {
-                return zone;
-            }
-        }
-
-        throw new TimeZoneNotFoundException($"Neither {SourceConsts.CairoTimeZoneId} nor 'Egypt Standard Time' is installed on this machine.");
     }
 }

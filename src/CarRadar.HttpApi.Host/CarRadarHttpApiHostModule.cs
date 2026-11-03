@@ -39,7 +39,9 @@ using Volo.Abp.OpenIddict;
 using Volo.Abp.Swashbuckle;
 using Volo.Abp.Studio.Client.AspNetCore;
 using Volo.Abp.Security.Claims;
+using CarRadar.Jobs;
 using CarRadar.Permissions;
+using CarRadar.Timing;
 using Hangfire;
 using Hangfire.PostgreSql;
 using Volo.Abp.Hangfire;
@@ -328,5 +330,11 @@ public class CarRadarHttpApiHostModule : AbpModule
         app.UseAuditing();
         app.UseAbpSerilogEnrichers();
         app.UseConfiguredEndpoints();
+
+        context.ServiceProvider.GetRequiredService<IRecurringJobManager>().AddOrUpdate<DailyDigestJob>(
+            DailyDigestJob.RecurringJobId,
+            job => job.RunAsync(),
+            DailyDigestJob.CronExpression,
+            new RecurringJobOptions { TimeZone = CairoTime.Zone });
     }
 }

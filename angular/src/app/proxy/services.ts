@@ -1,6 +1,9 @@
 import { ListResultDto, PagedResultDto, Rest, RestService } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
 import type {
+  CarRadarSettingsDto,
+  DashboardDto,
+  UpdateCarRadarSettingsDto,
   CreateManualListingDto,
   GetListingsInput,
   GetScrapeRunsInput,
@@ -109,6 +112,42 @@ export class SourceService {
   getRuns = (input: GetScrapeRunsInput, config?: Partial<Rest.Config>) =>
     this.rest.request<any, PagedResultDto<ScrapeRunDto>>(
       { method: 'GET', url: '/api/app/source/runs', params: { ...input } },
+      { apiName: this.apiName, ...config },
+    );
+}
+
+@Injectable({ providedIn: 'root' })
+export class DashboardService {
+  private rest = inject(RestService);
+  apiName = 'Default';
+
+  get = (config?: Partial<Rest.Config>) =>
+    this.rest.request<any, DashboardDto>(
+      { method: 'GET', url: '/api/app/dashboard' },
+      { apiName: this.apiName, ...config },
+    );
+}
+
+@Injectable({ providedIn: 'root' })
+export class CarRadarSettingsService {
+  private rest = inject(RestService);
+  apiName = 'Default';
+
+  get = (config?: Partial<Rest.Config>) =>
+    this.rest.request<any, CarRadarSettingsDto>(
+      { method: 'GET', url: '/api/app/car-radar-settings' },
+      { apiName: this.apiName, ...config },
+    );
+
+  update = (input: UpdateCarRadarSettingsDto, config?: Partial<Rest.Config>) =>
+    this.rest.request<UpdateCarRadarSettingsDto, void>(
+      { method: 'PUT', url: '/api/app/car-radar-settings', body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  sendTestDigest = (config?: Partial<Rest.Config>) =>
+    this.rest.request<any, string[]>(
+      { method: 'POST', url: '/api/app/car-radar-settings/send-test-digest' },
       { apiName: this.apiName, ...config },
     );
 }

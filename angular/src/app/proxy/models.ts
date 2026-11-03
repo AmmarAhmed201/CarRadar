@@ -206,3 +206,80 @@ export interface GetScrapeRunsInput extends PagedResultRequestDto {
 }
 
 export type { PagedResultDto };
+
+export interface DayCountDto {
+  date: string;
+  count: number;
+}
+
+export interface PriceBandDto {
+  from: number;
+  to?: number;
+  count: number;
+}
+
+export interface SourceSummaryDto {
+  id: string;
+  name: string;
+  isEnabled: boolean;
+  activeCount: number;
+  newLast7Days: number;
+  lastRunAt?: string;
+  lastStatus?: ScrapeRunStatus;
+  lastError?: string;
+}
+
+export interface ModelSummaryDto {
+  make: string;
+  model: string;
+  count: number;
+  medianPrice: number;
+}
+
+export interface BestValueDto {
+  listing: ListingDto;
+  medianPrice: number;
+  sampleSize: number;
+  percentBelow: number;
+  isSuspicious: boolean;
+}
+
+export interface DashboardDto {
+  budget: number;
+  bestValueThresholdPercent: number;
+  activeCount: number;
+  withinBudgetCount: number;
+  newLast24Hours: number;
+  newLast7Days: number;
+  priceDropsLast7Days: number;
+  removedLast7Days: number;
+  newPerDay: DayCountDto[];
+  priceBands: PriceBandDto[];
+  sources: SourceSummaryDto[];
+  topModelsWithinBudget: ModelSummaryDto[];
+  recentPriceDrops: ListingDto[];
+  bestValues: BestValueDto[];
+}
+
+export interface CarRadarSettingsDto {
+  budgetMaxEgp: number;
+  defaultGovernorates?: string;
+  digestEnabled: boolean;
+  digestEmail?: string;
+  hasTelegramBotToken: boolean;
+  telegramChatId?: string;
+  missedRunsBeforeRemoved: number;
+  bestValueThresholdPercent: number;
+}
+
+export interface UpdateCarRadarSettingsDto {
+  budgetMaxEgp: number;
+  defaultGovernorates?: string;
+  digestEnabled: boolean;
+  digestEmail?: string;
+  /** Leave undefined to keep the stored token; an empty string removes it. */
+  telegramBotToken?: string | null;
+  telegramChatId?: string;
+  missedRunsBeforeRemoved: number;
+  bestValueThresholdPercent: number;
+}
