@@ -39,7 +39,7 @@
                      [(ngModel)]="edit.cronExpression" />
               <div class="form-text mb-2">{{ '::Sources:CronHint' | abpLocalization }}</div>
               <label class="form-label" [for]="'pages' + s.id">{{ '::Sources:MaxPages' | abpLocalization }}</label>
-              <input class="form-control form-control-sm mb-3" type="number" min="1" max="500" [id]="'pages' + s.id" name="pages"
+              <input class="form-control form-control-sm mb-3" type="number" min="1" max="1000" [id]="'pages' + s.id" name="pages"
                      required [(ngModel)]="edit.maxPages" />
               <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-sm btn-primary" [disabled]="busy()">{{ 'AbpUi::Save' | abpLocalization }}</button>

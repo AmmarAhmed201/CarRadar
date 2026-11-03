@@ -1,4 +1,5 @@
 using System;
+using CarRadar.Scraping;
 using CarRadar.Scraping.Http;
 using Shouldly;
 using Xunit;
@@ -93,6 +94,27 @@ public class RobotsTxtTests
 
         robots.IsAllowed(new Uri("https://x.test/a.pdf")).ShouldBeFalse();
         robots.IsAllowed(new Uri("https://x.test/a.pdf?download=1")).ShouldBeTrue();
+    }
+
+    [Theory]
+    [InlineData(403, true)]
+    [InlineData(401, true)]
+    [InlineData(503, true)]
+    [InlineData(404, false)]
+    [InlineData(410, false)]
+    public void A_refused_robots_txt_keeps_us_out_but_a_missing_one_does_not(int status, bool keepOut)
+    {
+        var robots = RobotsTxt.FromResponse("x.test", status, null, "CarRadarBot");
+
+        if (keepOut)
+        {
+            Should.Throw<SourceBlockedException>(() => robots.EnsureAllowed(new Uri("https://x.test/cars")))
+                .Message.ShouldContain($"HTTP {status}");
+        }
+        else
+        {
+            Should.NotThrow(() => robots.EnsureAllowed(new Uri("https://x.test/cars")));
+        }
     }
 
     [Fact]

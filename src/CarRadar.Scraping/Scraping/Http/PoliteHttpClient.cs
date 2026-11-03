@@ -25,6 +25,12 @@ public interface IPoliteHttpClient
     /// <exception cref="PageNotFoundException">404/410.</exception>
     /// <exception cref="HttpRequestException">Anything else that still failed after the retries.</exception>
     Task<string> GetStringAsync(Uri uri, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Waits for the host's next polite slot and runs <paramref name="request"/> while holding it, so the headless
+    /// browser shares the same one-at-a-time, 2–5 s spacing per host. The caller checks robots.txt itself.
+    /// </summary>
+    Task<T> RunInSlotAsync<T>(string host, TimeSpan? crawlDelay, Func<CancellationToken, Task<T>> request, CancellationToken cancellationToken = default);
 }
 
 public class PoliteHttpClient : IPoliteHttpClient, ISingletonDependency
@@ -53,10 +59,7 @@ public class PoliteHttpClient : IPoliteHttpClient, ISingletonDependency
     public async Task<string> GetStringAsync(Uri uri, CancellationToken cancellationToken = default)
     {
         var robots = await GetRobotsAsync(uri, cancellationToken);
-        if (!robots.IsAllowed(uri))
-        {
-            throw new RobotsDisallowedException(uri);
-        }
+        robots.EnsureAllowed(uri);
 
         using var response = await SendAsync(uri, robots.CrawlDelay, cancellationToken);
         var status = (int)response.StatusCode;
@@ -78,48 +81,59 @@ public class PoliteHttpClient : IPoliteHttpClient, ISingletonDependency
     private async Task<HttpResponseMessage> SendAsync(Uri uri, TimeSpan? crawlDelay, CancellationToken cancellationToken)
     {
         var client = _httpClientFactory.CreateClient(ScrapingHttpOptions.HttpClientName);
-        var slot = _hosts.GetOrAdd(uri.Host, _ => new HostSlot());
 
-        return await _pipeline.ExecuteAsync(async token =>
+        return await _pipeline.ExecuteAsync(token => new ValueTask<HttpResponseMessage>(InSlotAsync(uri.Host, crawlDelay, async slotToken =>
         {
-            // One request at a time per host, spaced by the polite delay. Retries queue up behind it too.
-            await slot.Lock.WaitAsync(token);
+            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+            request.Headers.UserAgent.ParseAdd(_options.UserAgent);
+            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/html"));
+            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*", 0.8));
+            request.Headers.AcceptLanguage.ParseAdd("ar,en;q=0.8");
+
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(slotToken);
+            timeout.CancelAfter(_options.Timeout);
             try
             {
-                var wait = slot.NextAllowedAt - _timeProvider.GetUtcNow();
-                if (wait > TimeSpan.Zero)
-                {
-                    await Task.Delay(wait, _timeProvider, token);
-                }
+                var response = await client.SendAsync(request, HttpCompletionOption.ResponseContentRead, timeout.Token);
+                _logger.LogDebug("GET {Url} -> {Status}", uri, (int)response.StatusCode);
+                return response;
+            }
+            catch (OperationCanceledException) when (!slotToken.IsCancellationRequested)
+            {
+                throw new TimeoutException($"No answer from {uri.Host} within {_options.Timeout.TotalSeconds:0} s.");
+            }
+        }, token)), cancellationToken);
+    }
 
-                using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-                request.Headers.UserAgent.ParseAdd(_options.UserAgent);
-                request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/html"));
-                request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("*/*", 0.8));
-                request.Headers.AcceptLanguage.ParseAdd("ar,en;q=0.8");
+    public Task<T> RunInSlotAsync<T>(string host, TimeSpan? crawlDelay, Func<CancellationToken, Task<T>> request, CancellationToken cancellationToken = default) =>
+        InSlotAsync(host, crawlDelay, request, cancellationToken);
 
-                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-                timeout.CancelAfter(_options.Timeout);
-                try
-                {
-                    var response = await client.SendAsync(request, HttpCompletionOption.ResponseContentRead, timeout.Token);
-                    _logger.LogDebug("GET {Url} -> {Status}", uri, (int)response.StatusCode);
-                    return response;
-                }
-                catch (OperationCanceledException) when (!token.IsCancellationRequested)
-                {
-                    throw new TimeoutException($"No answer from {uri.Host} within {_options.Timeout.TotalSeconds:0} s.");
-                }
-                finally
-                {
-                    slot.NextAllowedAt = _timeProvider.GetUtcNow() + NextDelay(crawlDelay);
-                }
+    /// <summary>One request at a time per host, spaced by the polite delay. Retries queue up behind it too.</summary>
+    private async Task<T> InSlotAsync<T>(string host, TimeSpan? crawlDelay, Func<CancellationToken, Task<T>> action, CancellationToken token)
+    {
+        var slot = _hosts.GetOrAdd(host, _ => new HostSlot());
+        await slot.Lock.WaitAsync(token);
+        try
+        {
+            var wait = slot.NextAllowedAt - _timeProvider.GetUtcNow();
+            if (wait > TimeSpan.Zero)
+            {
+                await Task.Delay(wait, _timeProvider, token);
+            }
+
+            try
+            {
+                return await action(token);
             }
             finally
             {
-                slot.Lock.Release();
+                slot.NextAllowedAt = _timeProvider.GetUtcNow() + NextDelay(crawlDelay);
             }
-        }, cancellationToken);
+        }
+        finally
+        {
+            slot.Lock.Release();
+        }
     }
 
     private TimeSpan NextDelay(TimeSpan? crawlDelay)
@@ -139,34 +153,19 @@ public class PoliteHttpClient : IPoliteHttpClient, ISingletonDependency
         }
 
         RobotsTxt robots;
-        var cacheFor = _options.RobotsCacheDuration;
         try
         {
             using var response = await SendAsync(new Uri(key + "/robots.txt"), null, cancellationToken);
-            var status = (int)response.StatusCode;
-            if (response.IsSuccessStatusCode)
-            {
-                robots = RobotsTxt.Parse(await response.Content.ReadAsStringAsync(cancellationToken), _options.RobotsToken);
-            }
-            else if (status is 401 or 403 || status >= 500)
-            {
-                // We could not learn the rules, so we assume everything is off limits (RFC 9309, 2.3.1.4).
-                robots = RobotsTxt.DisallowAll;
-                cacheFor = TimeSpan.FromMinutes(10);
-            }
-            else
-            {
-                // 404 and other 4xx: the site has no robots.txt, nothing is restricted.
-                robots = RobotsTxt.AllowAll;
-            }
+            var body = response.IsSuccessStatusCode ? await response.Content.ReadAsStringAsync(cancellationToken) : null;
+            robots = RobotsTxt.FromResponse(uri.Host, (int)response.StatusCode, body, _options.RobotsToken);
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is HttpRequestException or TimeoutException)
         {
             _logger.LogWarning(ex, "Could not read robots.txt for {Host}", uri.Host);
-            robots = RobotsTxt.DisallowAll;
-            cacheFor = TimeSpan.FromMinutes(10);
+            robots = RobotsTxt.Unreadable($"robots.txt of {uri.Host} could not be read ({ex.Message}), so nothing there is fetched.");
         }
 
+        var cacheFor = robots.UnreadableReason == null ? _options.RobotsCacheDuration : TimeSpan.FromMinutes(10);
         _robots[key] = (robots, _timeProvider.GetUtcNow() + cacheFor);
         return robots;
     }

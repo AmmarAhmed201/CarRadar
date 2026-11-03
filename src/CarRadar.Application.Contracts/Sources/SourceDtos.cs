@@ -30,7 +30,7 @@ public class UpdateSourceDto
     [StringLength(SourceConsts.MaxCronExpressionLength)]
     public string CronExpression { get; set; } = default!;
 
-    [Range(1, 500)]
+    [Range(1, SourceConsts.MaxPagesLimit)]
     public int MaxPages { get; set; }
 }
 

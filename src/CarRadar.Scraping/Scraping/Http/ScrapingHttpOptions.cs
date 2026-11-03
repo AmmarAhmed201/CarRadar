@@ -32,6 +32,9 @@ public class ScrapingHttpOptions
 
     public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(30);
 
+    /// <summary>Page load limit for the headless browser, which also waits for the page's own data requests.</summary>
+    public TimeSpan HeadlessTimeout { get; set; } = TimeSpan.FromSeconds(60);
+
     public TimeSpan RobotsCacheDuration { get; set; } = TimeSpan.FromHours(12);
 
     public long MaxResponseBytes { get; set; } = 8 * 1024 * 1024;

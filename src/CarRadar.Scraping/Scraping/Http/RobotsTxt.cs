@@ -15,19 +15,56 @@ public class RobotsTxt
 {
     public static readonly RobotsTxt AllowAll = new(Array.Empty<Rule>(), null);
 
-    /// <summary>Used when robots.txt itself cannot be read for a reason that is not "there is none" (5xx, 401, 403).</summary>
-    public static readonly RobotsTxt DisallowAll = new(new[] { new Rule(false, "/") }, null);
-
     private readonly IReadOnlyList<Rule> _rules;
 
-    private RobotsTxt(IReadOnlyList<Rule> rules, TimeSpan? crawlDelay)
+    private RobotsTxt(IReadOnlyList<Rule> rules, TimeSpan? crawlDelay, string? unreadableReason = null)
     {
         _rules = rules;
         CrawlDelay = crawlDelay;
+        UnreadableReason = unreadableReason;
     }
 
     /// <summary>The site's Crawl-delay for us, if it sets one. We wait at least this long between requests.</summary>
     public TimeSpan? CrawlDelay { get; }
+
+    /// <summary>
+    /// Set when robots.txt itself could not be read for a reason other than "there is none" (401/403, 5xx, network).
+    /// We then cannot know the rules, so everything counts as off limits (RFC 9309, 2.3.1.4).
+    /// </summary>
+    public string? UnreadableReason { get; }
+
+    public static RobotsTxt Unreadable(string reason) => new(new[] { new Rule(false, "/") }, null, reason);
+
+    /// <summary>What a robots.txt response means: the rules (2xx), no rules (404 and other 4xx), or "keep out".</summary>
+    public static RobotsTxt FromResponse(string host, int status, string? body, string userAgentToken)
+    {
+        if (status is >= 200 and < 300)
+        {
+            return Parse(body ?? string.Empty, userAgentToken);
+        }
+
+        if (status is 401 or 403 || status >= 500)
+        {
+            return Unreadable($"{host} refused to serve its robots.txt (HTTP {status}), so its rules cannot be checked and nothing there is fetched.");
+        }
+
+        return AllowAll;
+    }
+
+    /// <exception cref="SourceBlockedException">robots.txt could not be read.</exception>
+    /// <exception cref="RobotsDisallowedException">robots.txt does not allow the URL.</exception>
+    public void EnsureAllowed(Uri uri)
+    {
+        if (UnreadableReason != null)
+        {
+            throw new SourceBlockedException(UnreadableReason);
+        }
+
+        if (!IsAllowed(uri))
+        {
+            throw new RobotsDisallowedException(uri);
+        }
+    }
 
     public static RobotsTxt Parse(string content, string userAgentToken)
     {

@@ -218,7 +218,7 @@
     ]},
     { "en": "Mercedes-Benz", "ar": "مرسيدس", "aliases": ["Mercedes", "مرسيدس بنز", "Benz"], "models": [
       { "en": "C-Class", "ar": "سي كلاس", "aliases": ["C Class", "C180", "C200", "C 180", "C 200"] },
-      { "en": "E-Class", "ar": "إي كلاس", "aliases": ["E Class", "E200", "E180", "E 200", "E 180"] },
+      { "en": "E-Class", "ar": "إي كلاس", "aliases": ["E Class", "E200", "E180", "E 200", "E 180", "E250", "E 250", "E300", "E 300"] },
       { "en": "A-Class", "ar": "إيه كلاس", "aliases": ["A Class", "A200", "A 200"] },
       { "en": "B-Class", "ar": "بي كلاس", "aliases": ["B Class", "B200", "B 200", "B180", "B 180", "ب 200", "ب 180"] },
       { "en": "GLA", "ar": "GLA", "aliases": [] },
@@ -251,6 +251,13 @@
       { "en": "Range Rover", "ar": "رانج روفر", "aliases": ["رنج روفر"] },
       { "en": "Discovery", "ar": "ديسكفري", "aliases": ["ديسكافري"] },
       { "en": "Defender", "ar": "ديفندر", "aliases": [] }
+    ]},
+    { "en": "Jaguar", "ar": "جاكوار", "aliases": ["جاجوار", "جكوار"], "models": [
+      { "en": "X-Type", "ar": "إكس تايب", "aliases": ["X Type", "اكس تايب"] },
+      { "en": "XE", "ar": "XE", "aliases": [] },
+      { "en": "XF", "ar": "XF", "aliases": [] },
+      { "en": "F-Pace", "ar": "إف بيس", "aliases": ["F Pace", "اف بيس"] },
+      { "en": "E-Pace", "ar": "إي بيس", "aliases": ["E Pace", "اي بيس"] }
     ]}
   ]
 }

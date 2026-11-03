@@ -82,6 +82,12 @@ public class LookupIndexTests
     [InlineData(" مرسيدس بنز ", "ب 200", null, "Mercedes-Benz", "B-Class")]
     [InlineData(" لاند روفر ", null, "لاند روفر  رانج روفر 2016 لاكشري أسود أوتوماتيك", "Land Rover", "Range Rover")]
     [InlineData("شيري", "تيجو 3", null, "Chery", "Tiggo")]
+    // Titles seen on CarSemsar (2026-11-04).
+    [InlineData(null, null, "2024 Jaguar F-PACE 2.5T", "Jaguar", "F-Pace")]
+    [InlineData(null, null, "2008 Jaguar X-Type 2.5", "Jaguar", "X-Type")]
+    // Models seen on ContactCars (2026-11-04).
+    [InlineData("Mercedes", "E 250", null, "Mercedes-Benz", "E-Class")]
+    [InlineData("Mercedes", "E300", null, "Mercedes-Benz", "E-Class")]
     public void Vehicle_resolves_make_and_model(string? make, string? model, string? title, string expectedMake, string expectedModel)
     {
         var match = TestLookups.Vehicles.Match(make, model, title);

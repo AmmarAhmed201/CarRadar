@@ -122,18 +122,4 @@ public class BiddexAdapterTests
     {
         BiddexAdapter.PageUri(new Uri(Base), page).AbsoluteUri.ShouldBe(expected);
     }
-
-    private sealed class FakeSite : IPoliteHttpClient
-    {
-        public Dictionary<string, Func<string>> Pages { get; } = new();
-        public List<string> Requested { get; } = new();
-
-        public Task<string> GetStringAsync(Uri uri, CancellationToken cancellationToken = default)
-        {
-            Requested.Add(uri.AbsoluteUri);
-            return Pages.TryGetValue(uri.AbsoluteUri, out var page)
-                ? Task.FromResult(page())
-                : throw new InvalidOperationException($"Unexpected request to {uri}");
-        }
-    }
 }

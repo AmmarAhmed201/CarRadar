@@ -15,6 +15,7 @@
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.9.1" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.64.1" />
     <PackageReference Include="Polly.Core" Version="8.9.0" />
     <PackageReference Include="Volo.Abp.BackgroundJobs.HangFire" Version="10.7.0" />
   </ItemGroup>

@@ -71,7 +71,9 @@ public class PoliteHttpClientTests
         {
             MinDelay = TimeSpan.Zero, MaxDelay = TimeSpan.Zero, MaxRetries = 0
         }));
-        await Should.ThrowAsync<RobotsDisallowedException>(() => client.GetStringAsync(Page));
+        var ex = await Should.ThrowAsync<SourceBlockedException>(() => client.GetStringAsync(Page));
+        ex.Message.ShouldContain("refused to serve its robots.txt (HTTP 500)");
+        other.Requests.ShouldNotContain(r => r.Path == "/used");
     }
 
     [Theory]

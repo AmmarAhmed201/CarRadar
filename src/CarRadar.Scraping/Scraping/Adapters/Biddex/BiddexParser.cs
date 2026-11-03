@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using AngleSharp.Html.Dom;
 using AngleSharp.Html.Parser;
+using CarRadar.Scraping.Parsing;
 
 namespace CarRadar.Scraping.Adapters.Biddex;
 
@@ -70,49 +68,18 @@ public static partial class BiddexParser
     /// </summary>
     public static RawListing? ParseDetailPage(string html, Uri pageUri)
     {
-        var document = HtmlParser.ParseDocument(html);
-        var nodes = document.QuerySelectorAll("script[type='application/ld+json']")
-            .Select(s => TryParseJson(s.TextContent))
-            .SelectMany(Nodes)
-            .ToList();
-        var car = nodes.FirstOrDefault(n => HasType(n, "Car") || HasType(n, "Vehicle"))
-                  ?? nodes.FirstOrDefault(n => HasType(n, "Product") && n["offers"] is JsonObject);
+        var car = SchemaOrgCar.FindCar(SchemaOrgCar.JsonLdNodes(html));
         if (car == null)
         {
             return null;
         }
 
-        var offer = car["offers"] as JsonObject;
-        var isSingleOffer = offer != null && HasType(offer, "Offer");
-
-        var mileage = car["mileageFromOdometer"] as JsonObject;
-        var mileageUnit = Text(mileage?["unitCode"]);
-        // KMT = kilometres. Miles (SMI) or an unknown unit would be wrong in a km column, so they stay in RawJson only.
-        var kilometersText = mileage != null && (mileageUnit == null || mileageUnit.Equals("KMT", StringComparison.OrdinalIgnoreCase))
-            ? Text(mileage["value"])
-            : null;
-
-        return new RawListing
+        var raw = SchemaOrgCar.ToRawListing(car, pageUri.AbsoluteUri, ExternalIdFromUrl(pageUri));
+        return raw with
         {
-            ExternalId = ExternalIdFromUrl(pageUri),
-            SourceUrl = pageUri.AbsoluteUri,
-            Title = Title(Text(car["name"])),
-            Make = Text(car["brand"] is JsonObject brand ? brand["name"] : car["brand"]),
-            Model = Text(car["model"]),
-            Trim = Property(car, "Classification"),
-            // An AggregateOffer is a range over several cars, not this car's price.
-            PriceValue = isSingleOffer ? Number(offer!["price"]) : null,
-            PriceCurrency = isSingleOffer ? Text(offer!["priceCurrency"]) : null,
-            PriceText = isSingleOffer ? Text(offer!["price"]) : null,
-            YearText = Text(car["vehicleModelDate"]) ?? Text(car["productionDate"]),
-            KilometersText = kilometersText,
-            TransmissionText = Text(car["vehicleTransmission"]),
-            FuelTypeText = Text(car["fuelType"]) ?? Text((car["vehicleEngine"] as JsonObject)?["fuelType"]),
-            BodyType = Text(car["bodyType"]),
-            Color = Text(car["color"]),
-            SellerTypeText = Property(car, "Listing Source"),
-            ImageUrl = FirstImage(car["image"]),
-            RawJson = RawJson(car)
+            Title = Title(raw.Title),
+            Trim = SchemaOrgCar.Property(car, "Classification"),
+            SellerTypeText = SchemaOrgCar.Property(car, "Listing Source") ?? raw.SellerTypeText
         };
     }
 
@@ -126,113 +93,6 @@ public static partial class BiddexParser
 
         var dash = name.IndexOf(" — ", StringComparison.Ordinal);
         return (dash > 0 ? name[..dash] : name).Trim();
-    }
-
-    private static string? Property(JsonObject car, string name) =>
-        (car["additionalProperty"] as JsonArray)?
-        .OfType<JsonObject>()
-        .Where(p => string.Equals(Text(p["name"]), name, StringComparison.OrdinalIgnoreCase))
-        .Select(p => Text(p["value"]))
-        .FirstOrDefault(v => v != null);
-
-    private static string? FirstImage(JsonNode? image)
-    {
-        return image switch
-        {
-            JsonValue value => Text(value),
-            JsonObject obj => Text(obj["contentUrl"]) ?? Text(obj["url"]),
-            JsonArray array => array
-                .OrderByDescending(i => i is JsonObject o && o["representativeOfPage"]?.GetValueKind() == JsonValueKind.True)
-                .Select(FirstImage)
-                .FirstOrDefault(u => u != null),
-            _ => null
-        };
-    }
-
-    /// <summary>The Car node minus the photo list and the seller's name and phone, which we have no use for.</summary>
-    private static string RawJson(JsonObject car)
-    {
-        var copy = (JsonObject)car.DeepClone();
-        copy.Remove("image");
-        if (copy["offers"] is JsonObject offers)
-        {
-            offers.Remove("seller");
-        }
-
-        return copy.ToJsonString(new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
-    }
-
-    private static JsonNode? TryParseJson(string json)
-    {
-        try
-        {
-            return JsonNode.Parse(json);
-        }
-        catch (JsonException)
-        {
-            return null;
-        }
-    }
-
-    private static IEnumerable<JsonObject> Nodes(JsonNode? root)
-    {
-        switch (root)
-        {
-            case JsonArray array:
-                foreach (var node in array.SelectMany(Nodes))
-                {
-                    yield return node;
-                }
-                break;
-            case JsonObject obj when obj["@graph"] is JsonArray graph:
-                foreach (var node in graph.SelectMany(Nodes))
-                {
-                    yield return node;
-                }
-                break;
-            case JsonObject obj:
-                yield return obj;
-                break;
-        }
-    }
-
-    private static bool HasType(JsonObject node, string type) => node["@type"] switch
-    {
-        JsonValue value => string.Equals(Text(value), type, StringComparison.OrdinalIgnoreCase),
-        JsonArray array => array.Any(t => string.Equals(Text(t), type, StringComparison.OrdinalIgnoreCase)),
-        _ => false
-    };
-
-    private static string? Text(JsonNode? node)
-    {
-        if (node is not JsonValue value)
-        {
-            return null;
-        }
-
-        var text = value.GetValueKind() switch
-        {
-            JsonValueKind.String => value.GetValue<string>(),
-            JsonValueKind.Number => value.ToJsonString(),
-            _ => null
-        };
-        return string.IsNullOrWhiteSpace(text) ? null : text.Trim();
-    }
-
-    private static decimal? Number(JsonNode? node)
-    {
-        if (node is not JsonValue value)
-        {
-            return null;
-        }
-
-        return value.GetValueKind() switch
-        {
-            JsonValueKind.Number => value.GetValue<decimal>(),
-            // Only plain invariant numbers ("1400000", "1400000.00"); anything else is left to the text parser.
-            JsonValueKind.String when decimal.TryParse(value.GetValue<string>(), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var d) => d,
-            _ => null
-        };
     }
 
     [GeneratedRegex(@"^/(?:(?:ar|en)/)?product/(?<slug>[^/]*?-(?<id>\d+))/details/?$", RegexOptions.IgnoreCase)]

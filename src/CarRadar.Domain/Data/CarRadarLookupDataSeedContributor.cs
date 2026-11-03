@@ -153,22 +153,31 @@ public class CarRadarLookupDataSeedContributor : IDataSeedContributor, ITransien
 
     private async Task SeedSourcesAsync()
     {
-        // Biddex shows about 12 ads per result page (some 50 pages today), so it gets more room than the default.
+        // MaxPages leaves room above each site's size today so a run can reach the last page (only complete runs
+        // retire ads): Biddex ~51 pages of 12, CarSemsar ~18 of 20, Hatla2ee ~730 of 26, ContactCars of 25.
+        // The strategy is how the adapter reads the site: Dubizzle, Hatla2ee and ContactCars refuse .NET's HTTP client.
         var known = new[]
         {
             (SourceNames.Manual, "manual", SourceStrategy.Html, false, 1),
             (SourceNames.Biddex, "https://www.biddex.com/ar/cars/used", SourceStrategy.JsonLd, true, 80),
-            (SourceNames.CarSemsar, "https://www.carsemsar.com/en/egypt", SourceStrategy.Html, true, 20),
+            (SourceNames.CarSemsar, "https://www.carsemsar.com/en/egypt", SourceStrategy.Html, true, 30),
             (SourceNames.Dubizzle, "https://www.dubizzle.com.eg/en/vehicles/cars-for-sale/", SourceStrategy.Headless, true, 20),
-            (SourceNames.Hatla2ee, "https://eg.hatla2ee.com/en/car", SourceStrategy.Headless, true, 20),
-            (SourceNames.ContactCars, "https://www.contactcars.com/en/used-cars", SourceStrategy.Headless, true, 20)
+            (SourceNames.Hatla2ee, "https://eg.hatla2ee.com/en/car", SourceStrategy.Headless, true, 800),
+            (SourceNames.ContactCars, "https://www.contactcars.com/en/used-cars", SourceStrategy.Headless, true, 200)
         };
 
         foreach (var (name, baseUrl, strategy, enabled, maxPages) in known)
         {
-            if (!await _sources.AnyAsync(s => s.Name == name))
+            var source = await _sources.FirstOrDefaultAsync(s => s.Name == name);
+            if (source == null)
             {
                 await _sources.InsertAsync(await _sourceManager.CreateAsync(name, baseUrl, strategy, isEnabled: enabled, maxPages: maxPages), autoSave: true);
+            }
+            else if (source.Strategy != strategy)
+            {
+                // How a site is read follows the code; schedules, pages and on/off stay as the admin set them.
+                source.SetStrategy(strategy);
+                await _sources.UpdateAsync(source, autoSave: true);
             }
         }
     }

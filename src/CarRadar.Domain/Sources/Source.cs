@@ -58,7 +58,7 @@ public class Source : FullAuditedAggregateRoot<Guid>
 
     public void SetMaxPages(int maxPages)
     {
-        MaxPages = Check.Range(maxPages, nameof(maxPages), 1, 500);
+        MaxPages = Check.Range(maxPages, nameof(maxPages), 1, SourceConsts.MaxPagesLimit);
     }
 
     /// <summary>Use <see cref="SourceManager.ChangeScheduleAsync"/> so the expression is validated.</summary>
