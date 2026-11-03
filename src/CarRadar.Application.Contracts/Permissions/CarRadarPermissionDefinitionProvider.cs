@@ -1,7 +1,6 @@
 using CarRadar.Localization;
 using Volo.Abp.Authorization.Permissions;
 using Volo.Abp.Localization;
-using Volo.Abp.MultiTenancy;
 
 namespace CarRadar.Permissions;
 
@@ -9,10 +8,13 @@ public class CarRadarPermissionDefinitionProvider : PermissionDefinitionProvider
 {
     public override void Define(IPermissionDefinitionContext context)
     {
-        var myGroup = context.AddGroup(CarRadarPermissions.GroupName);
+        var group = context.AddGroup(CarRadarPermissions.GroupName, L("Permission:CarRadar"));
 
-        //Define your own permissions here. Example:
-        //myGroup.AddPermission(CarRadarPermissions.MyPermission1, L("Permission:MyPermission1"));
+        var listings = group.AddPermission(CarRadarPermissions.Listings.Default, L("Permission:Listings"));
+        listings.AddChild(CarRadarPermissions.Listings.CreateManual, L("Permission:Listings.CreateManual"));
+
+        group.AddPermission(CarRadarPermissions.Sources.Manage, L("Permission:Sources.Manage"));
+        group.AddPermission(CarRadarPermissions.Dashboard, L("Permission:Dashboard"));
     }
 
     private static LocalizableString L(string name)

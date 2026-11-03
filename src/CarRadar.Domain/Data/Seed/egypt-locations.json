@@ -1,0 +1,417 @@
+{
+  "governorates": [
+    {
+      "code": "CAI", "en": "Cairo", "ar": "القاهرة",
+      "aliases": ["محافظة القاهرة", "Cairo Governorate", "El Qahera"],
+      "cities": [
+        { "en": "Nasr City", "ar": "مدينة نصر", "aliases": ["Madinet Nasr", "Nasr city cairo"] },
+        { "en": "Heliopolis", "ar": "مصر الجديدة", "aliases": ["Masr El Gedida", "Misr El Gedida"] },
+        { "en": "New Cairo", "ar": "القاهرة الجديدة", "aliases": ["التجمع", "التجمع الخامس", "التجمع الأول", "التجمع الثالث", "5th Settlement", "Fifth Settlement", "First Settlement", "Third Settlement", "Tagamoa", "El Tagamoa", "Tagamo3", "القطامية", "Katameya", "Kattameya"] },
+        { "en": "Al Rehab", "ar": "الرحاب", "aliases": ["Rehab", "Rehab City", "مدينة الرحاب", "El Rehab"] },
+        { "en": "Madinaty", "ar": "مدينتي", "aliases": ["Madinaty City"] },
+        { "en": "El Shorouk", "ar": "الشروق", "aliases": ["مدينة الشروق", "Shorouk", "Shorouk City", "El Shorouk City"] },
+        { "en": "Badr City", "ar": "مدينة بدر", "aliases": ["Badr city cairo"] },
+        { "en": "New Administrative Capital", "ar": "العاصمة الإدارية", "aliases": ["العاصمة الإدارية الجديدة", "العاصمة الادارية", "New Capital", "Administrative Capital", "NAC"] },
+        { "en": "Maadi", "ar": "المعادي", "aliases": ["El Maadi", "Degla", "دجلة المعادي", "حدائق المعادي", "Zahraa El Maadi", "زهراء المعادي"] },
+        { "en": "Mokattam", "ar": "المقطم", "aliases": ["El Mokattam", "Al Mokattam"] },
+        { "en": "Zamalek", "ar": "الزمالك", "aliases": ["El Zamalek"] },
+        { "en": "Downtown", "ar": "وسط البلد", "aliases": ["Downtown Cairo", "Wust El Balad"] },
+        { "en": "Garden City", "ar": "جاردن سيتي", "aliases": [] },
+        { "en": "Manial", "ar": "المنيل", "aliases": ["El Manial"] },
+        { "en": "Sayeda Zeinab", "ar": "السيدة زينب", "aliases": ["El Sayeda Zeinab"] },
+        { "en": "Abbasiya", "ar": "العباسية", "aliases": ["El Abbasiya", "Abbassia"] },
+        { "en": "Shubra", "ar": "شبرا", "aliases": ["Shoubra", "شبرا مصر"] },
+        { "en": "Ain Shams", "ar": "عين شمس", "aliases": [] },
+        { "en": "El Marg", "ar": "المرج", "aliases": ["Marg"] },
+        { "en": "El Matareya", "ar": "المطرية", "aliases": ["Matareya", "Mataria"] },
+        { "en": "El Zeitoun", "ar": "الزيتون", "aliases": ["Zeitoun", "Zaytoun"] },
+        { "en": "Hadayek El Kobba", "ar": "حدائق القبة", "aliases": ["Hadayek El Qobba"] },
+        { "en": "El Salam City", "ar": "مدينة السلام", "aliases": ["El Salam city cairo"] },
+        { "en": "Helwan", "ar": "حلوان", "aliases": [] },
+        { "en": "15th of May City", "ar": "مدينة 15 مايو", "aliases": ["15 مايو", "15th of May", "15 May City"] }
+      ]
+    },
+    {
+      "code": "GIZ", "en": "Giza", "ar": "الجيزة",
+      "aliases": ["محافظة الجيزة", "Gizeh", "El Giza", "Al Giza", "Giza Governorate"],
+      "cities": [
+        { "en": "Giza", "ar": "الجيزة", "aliases": [] },
+        { "en": "6th of October City", "ar": "مدينة 6 أكتوبر", "aliases": ["6 أكتوبر", "السادس من أكتوبر", "أكتوبر", "6th of October", "6 October", "6th October", "October", "6 Oct", "October City", "Sixth of October"] },
+        { "en": "Hadayek October", "ar": "حدائق أكتوبر", "aliases": ["Hadayek October", "October Gardens", "حدائق 6 أكتوبر"] },
+        { "en": "Sheikh Zayed", "ar": "الشيخ زايد", "aliases": ["مدينة الشيخ زايد", "زايد", "Zayed", "El Sheikh Zayed", "Sheikh Zayed City"] },
+        { "en": "Dokki", "ar": "الدقي", "aliases": ["El Dokki"] },
+        { "en": "Mohandessin", "ar": "المهندسين", "aliases": ["Mohandeseen", "El Mohandessin"] },
+        { "en": "Agouza", "ar": "العجوزة", "aliases": ["El Agouza"] },
+        { "en": "Haram", "ar": "الهرم", "aliases": ["El Haram", "Pyramids"] },
+        { "en": "Faisal", "ar": "فيصل", "aliases": ["Faisal Giza", "شارع فيصل"] },
+        { "en": "Hadayek El Ahram", "ar": "حدائق الأهرام", "aliases": ["Hadayek Al Ahram", "Pyramids Gardens"] },
+        { "en": "Imbaba", "ar": "إمبابة", "aliases": ["Embaba"] },
+        { "en": "Bulaq El Dakrour", "ar": "بولاق الدكرور", "aliases": ["Boulaq Dakrour"] },
+        { "en": "El Warraq", "ar": "الوراق", "aliases": ["Warraq"] },
+        { "en": "Kerdasa", "ar": "كرداسة", "aliases": [] },
+        { "en": "Ausim", "ar": "أوسيم", "aliases": ["Awsim"] },
+        { "en": "El Hawamdeya", "ar": "الحوامدية", "aliases": ["Hawamdeya"] },
+        { "en": "El Badrashein", "ar": "البدرشين", "aliases": ["Badrashein"] },
+        { "en": "El Ayat", "ar": "العياط", "aliases": ["El Ayyat"] },
+        { "en": "El Saff", "ar": "الصف", "aliases": [] },
+        { "en": "Atfih", "ar": "أطفيح", "aliases": [] }
+      ]
+    },
+    {
+      "code": "ALX", "en": "Alexandria", "ar": "الإسكندرية",
+      "aliases": ["محافظة الإسكندرية", "اسكندرية", "إسكندرية", "Alex", "Alexandria Governorate", "Iskandariya"],
+      "cities": [
+        { "en": "Alexandria", "ar": "الإسكندرية", "aliases": [] },
+        { "en": "Smouha", "ar": "سموحة", "aliases": ["Smoha"] },
+        { "en": "Sidi Gaber", "ar": "سيدي جابر", "aliases": [] },
+        { "en": "Miami", "ar": "ميامي", "aliases": [] },
+        { "en": "Montaza", "ar": "المنتزه", "aliases": ["El Montaza"] },
+        { "en": "Sidi Bishr", "ar": "سيدي بشر", "aliases": [] },
+        { "en": "Stanley", "ar": "ستانلي", "aliases": [] },
+        { "en": "Gleem", "ar": "جليم", "aliases": [] },
+        { "en": "Roushdy", "ar": "رشدي", "aliases": ["Rushdy"] },
+        { "en": "Sporting", "ar": "سبورتنج", "aliases": [] },
+        { "en": "Cleopatra", "ar": "كليوباترا", "aliases": [] },
+        { "en": "Ibrahimiya", "ar": "الإبراهيمية", "aliases": ["Ibrahimia"] },
+        { "en": "San Stefano", "ar": "سان ستيفانو", "aliases": [] },
+        { "en": "Laurent", "ar": "لوران", "aliases": ["Loran"] },
+        { "en": "Mandara", "ar": "المندرة", "aliases": ["El Mandara"] },
+        { "en": "Asafra", "ar": "العصافرة", "aliases": ["El Asafra"] },
+        { "en": "Maamoura", "ar": "المعمورة", "aliases": ["El Maamoura"] },
+        { "en": "Moharram Bek", "ar": "محرم بك", "aliases": [] },
+        { "en": "Kafr Abdo", "ar": "كفر عبده", "aliases": [] },
+        { "en": "Agami", "ar": "العجمي", "aliases": ["El Agami", "Hannoville", "الهانوفيل"] },
+        { "en": "Amreya", "ar": "العامرية", "aliases": ["El Amreya"] },
+        { "en": "Borg El Arab", "ar": "برج العرب", "aliases": ["Borg Al Arab"] },
+        { "en": "New Borg El Arab", "ar": "برج العرب الجديدة", "aliases": ["New Borg Al Arab"] }
+      ]
+    },
+    {
+      "code": "QAL", "en": "Qalyubia", "ar": "القليوبية",
+      "aliases": ["محافظة القليوبية", "Qaliubiya", "Kalyobeya", "Qalyoubia", "Al Qalyubia"],
+      "cities": [
+        { "en": "Banha", "ar": "بنها", "aliases": ["Benha"] },
+        { "en": "Shubra El Kheima", "ar": "شبرا الخيمة", "aliases": ["Shubra El Khema", "Shoubra El Kheima"] },
+        { "en": "Qalyub", "ar": "قليوب", "aliases": ["Qalyoub"] },
+        { "en": "El Obour", "ar": "العبور", "aliases": ["مدينة العبور", "Obour", "Obour City", "El Obour City"] },
+        { "en": "El Khanka", "ar": "الخانكة", "aliases": ["Khanka"] },
+        { "en": "El Qanater El Khayreya", "ar": "القناطر الخيرية", "aliases": ["Qanater"] },
+        { "en": "Shibin El Qanater", "ar": "شبين القناطر", "aliases": [] },
+        { "en": "Tukh", "ar": "طوخ", "aliases": ["Toukh"] },
+        { "en": "Qaha", "ar": "قها", "aliases": [] },
+        { "en": "Kafr Shukr", "ar": "كفر شكر", "aliases": [] }
+      ]
+    },
+    {
+      "code": "SHR", "en": "Sharqia", "ar": "الشرقية",
+      "aliases": ["محافظة الشرقية", "Sharkia", "Sharkeya", "Al Sharqia", "El Sharkia"],
+      "cities": [
+        { "en": "Zagazig", "ar": "الزقازيق", "aliases": ["El Zagazig"] },
+        { "en": "10th of Ramadan City", "ar": "العاشر من رمضان", "aliases": ["مدينة العاشر من رمضان", "العاشر", "10th of Ramadan", "10 Ramadan", "Tenth of Ramadan", "10th Ramadan"] },
+        { "en": "Belbeis", "ar": "بلبيس", "aliases": ["Bilbeis"] },
+        { "en": "Minya El Qamh", "ar": "منيا القمح", "aliases": ["Minya Al Qamh"] },
+        { "en": "Abu Hammad", "ar": "أبو حماد", "aliases": [] },
+        { "en": "Abu Kabir", "ar": "أبو كبير", "aliases": [] },
+        { "en": "Faqous", "ar": "فاقوس", "aliases": ["Faqus"] },
+        { "en": "Hihya", "ar": "ههيا", "aliases": [] },
+        { "en": "Diyarb Negm", "ar": "ديرب نجم", "aliases": [] },
+        { "en": "Kafr Saqr", "ar": "كفر صقر", "aliases": [] },
+        { "en": "El Husseiniya", "ar": "الحسينية", "aliases": [] },
+        { "en": "New Salhia", "ar": "الصالحية الجديدة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "DAK", "en": "Dakahlia", "ar": "الدقهلية",
+      "aliases": ["محافظة الدقهلية", "Dakahleya", "Daqahliya", "El Dakahlia"],
+      "cities": [
+        { "en": "Mansoura", "ar": "المنصورة", "aliases": ["El Mansoura"] },
+        { "en": "Talkha", "ar": "طلخا", "aliases": [] },
+        { "en": "Mit Ghamr", "ar": "ميت غمر", "aliases": [] },
+        { "en": "Dekernes", "ar": "دكرنس", "aliases": [] },
+        { "en": "Aga", "ar": "أجا", "aliases": [] },
+        { "en": "El Senbellawein", "ar": "السنبلاوين", "aliases": ["Senbellawein"] },
+        { "en": "Belqas", "ar": "بلقاس", "aliases": [] },
+        { "en": "Sherbin", "ar": "شربين", "aliases": [] },
+        { "en": "El Manzala", "ar": "المنزلة", "aliases": ["Manzala"] },
+        { "en": "El Matareya (Dakahlia)", "ar": "المطرية", "aliases": [] },
+        { "en": "Gamasa", "ar": "جمصة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "GHR", "en": "Gharbia", "ar": "الغربية",
+      "aliases": ["محافظة الغربية", "Gharbeya", "Al Gharbia", "El Gharbia"],
+      "cities": [
+        { "en": "Tanta", "ar": "طنطا", "aliases": [] },
+        { "en": "El Mahalla El Kubra", "ar": "المحلة الكبرى", "aliases": ["المحلة", "Mahalla", "El Mahalla"] },
+        { "en": "Kafr El Zayat", "ar": "كفر الزيات", "aliases": [] },
+        { "en": "Zefta", "ar": "زفتى", "aliases": ["Zifta"] },
+        { "en": "Samanoud", "ar": "سمنود", "aliases": [] },
+        { "en": "Basyoun", "ar": "بسيون", "aliases": [] },
+        { "en": "El Santa", "ar": "السنطة", "aliases": [] },
+        { "en": "Qutur", "ar": "قطور", "aliases": [] }
+      ]
+    },
+    {
+      "code": "MNF", "en": "Monufia", "ar": "المنوفية",
+      "aliases": ["محافظة المنوفية", "Menoufia", "Menofia", "Minufiya", "El Menoufia"],
+      "cities": [
+        { "en": "Shibin El Kom", "ar": "شبين الكوم", "aliases": ["Shebin El Kom"] },
+        { "en": "Sadat City", "ar": "مدينة السادات", "aliases": ["السادات", "El Sadat City"] },
+        { "en": "Menouf", "ar": "منوف", "aliases": [] },
+        { "en": "Ashmoun", "ar": "أشمون", "aliases": [] },
+        { "en": "Quesna", "ar": "قويسنا", "aliases": [] },
+        { "en": "Berket El Sab", "ar": "بركة السبع", "aliases": [] },
+        { "en": "Tala", "ar": "تلا", "aliases": [] },
+        { "en": "El Bagour", "ar": "الباجور", "aliases": [] },
+        { "en": "El Shohada", "ar": "الشهداء", "aliases": [] },
+        { "en": "Sirs El Layan", "ar": "سرس الليان", "aliases": [] }
+      ]
+    },
+    {
+      "code": "BEH", "en": "Beheira", "ar": "البحيرة",
+      "aliases": ["محافظة البحيرة", "Behira", "El Beheira", "Al Buhayrah"],
+      "cities": [
+        { "en": "Damanhour", "ar": "دمنهور", "aliases": [] },
+        { "en": "Kafr El Dawwar", "ar": "كفر الدوار", "aliases": ["Kafr El Dawar"] },
+        { "en": "Rashid", "ar": "رشيد", "aliases": ["Rosetta"] },
+        { "en": "Edku", "ar": "إدكو", "aliases": ["Idku"] },
+        { "en": "Abu El Matamir", "ar": "أبو المطامير", "aliases": [] },
+        { "en": "Kom Hamada", "ar": "كوم حمادة", "aliases": [] },
+        { "en": "Wadi El Natrun", "ar": "وادي النطرون", "aliases": [] },
+        { "en": "Itay El Barud", "ar": "إيتاي البارود", "aliases": [] },
+        { "en": "Hosh Issa", "ar": "حوش عيسى", "aliases": [] },
+        { "en": "El Delengat", "ar": "الدلنجات", "aliases": [] },
+        { "en": "El Nubariya", "ar": "النوبارية", "aliases": ["Nubaria"] }
+      ]
+    },
+    {
+      "code": "KFS", "en": "Kafr El Sheikh", "ar": "كفر الشيخ",
+      "aliases": ["محافظة كفر الشيخ", "Kafr Al Sheikh", "Kafr el-Sheikh"],
+      "cities": [
+        { "en": "Kafr El Sheikh", "ar": "كفر الشيخ", "aliases": [] },
+        { "en": "Desouk", "ar": "دسوق", "aliases": [] },
+        { "en": "Baltim", "ar": "بلطيم", "aliases": [] },
+        { "en": "Fuwwah", "ar": "فوه", "aliases": ["Fuwa"] },
+        { "en": "Sidi Salem", "ar": "سيدي سالم", "aliases": [] },
+        { "en": "Qallin", "ar": "قلين", "aliases": [] },
+        { "en": "El Burullus", "ar": "البرلس", "aliases": ["Burullus"] },
+        { "en": "Bila", "ar": "بيلا", "aliases": [] },
+        { "en": "El Hamoul", "ar": "الحامول", "aliases": [] },
+        { "en": "Metoubes", "ar": "مطوبس", "aliases": [] }
+      ]
+    },
+    {
+      "code": "DAM", "en": "Damietta", "ar": "دمياط",
+      "aliases": ["محافظة دمياط", "Domyat", "Dumyat"],
+      "cities": [
+        { "en": "Damietta", "ar": "دمياط", "aliases": [] },
+        { "en": "New Damietta", "ar": "دمياط الجديدة", "aliases": ["New Domyat"] },
+        { "en": "Ras El Bar", "ar": "رأس البر", "aliases": [] },
+        { "en": "Faraskur", "ar": "فارسكور", "aliases": [] },
+        { "en": "Kafr Saad", "ar": "كفر سعد", "aliases": [] },
+        { "en": "El Zarqa", "ar": "الزرقا", "aliases": [] },
+        { "en": "Kafr El Battikh", "ar": "كفر البطيخ", "aliases": [] }
+      ]
+    },
+    {
+      "code": "PTS", "en": "Port Said", "ar": "بورسعيد",
+      "aliases": ["محافظة بورسعيد", "بور سعيد", "Portsaid", "Bur Said"],
+      "cities": [
+        { "en": "Port Said", "ar": "بورسعيد", "aliases": [] },
+        { "en": "Port Fouad", "ar": "بور فؤاد", "aliases": ["بورفؤاد", "Port Fuad"] }
+      ]
+    },
+    {
+      "code": "ISM", "en": "Ismailia", "ar": "الإسماعيلية",
+      "aliases": ["محافظة الإسماعيلية", "اسماعيلية", "Ismailiya", "Ismailiyah"],
+      "cities": [
+        { "en": "Ismailia", "ar": "الإسماعيلية", "aliases": [] },
+        { "en": "Fayed", "ar": "فايد", "aliases": [] },
+        { "en": "El Qantara", "ar": "القنطرة", "aliases": ["Qantara"] },
+        { "en": "El Tal El Kebir", "ar": "التل الكبير", "aliases": [] },
+        { "en": "Abu Suwir", "ar": "أبو صوير", "aliases": [] },
+        { "en": "El Qassasin", "ar": "القصاصين", "aliases": [] }
+      ]
+    },
+    {
+      "code": "SUZ", "en": "Suez", "ar": "السويس",
+      "aliases": ["محافظة السويس", "El Suez"],
+      "cities": [
+        { "en": "Suez", "ar": "السويس", "aliases": [] },
+        { "en": "Ain Sokhna", "ar": "العين السخنة", "aliases": ["السخنة", "Sokhna", "El Sokhna", "Ain El Sokhna"] },
+        { "en": "Ataqa", "ar": "عتاقة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "FYM", "en": "Faiyum", "ar": "الفيوم",
+      "aliases": ["محافظة الفيوم", "Fayoum", "Fayyum", "El Fayoum"],
+      "cities": [
+        { "en": "Faiyum", "ar": "الفيوم", "aliases": [] },
+        { "en": "New Faiyum", "ar": "الفيوم الجديدة", "aliases": ["New Fayoum"] },
+        { "en": "Sinnuris", "ar": "سنورس", "aliases": [] },
+        { "en": "Ibshaway", "ar": "إبشواي", "aliases": [] },
+        { "en": "Itsa", "ar": "إطسا", "aliases": [] },
+        { "en": "Tamiya", "ar": "طامية", "aliases": [] },
+        { "en": "Yousef El Seddik", "ar": "يوسف الصديق", "aliases": [] }
+      ]
+    },
+    {
+      "code": "BNS", "en": "Beni Suef", "ar": "بني سويف",
+      "aliases": ["محافظة بني سويف", "Bani Suef", "Beni Sweif", "Bani Swaif"],
+      "cities": [
+        { "en": "Beni Suef", "ar": "بني سويف", "aliases": [] },
+        { "en": "New Beni Suef", "ar": "بني سويف الجديدة", "aliases": [] },
+        { "en": "El Wasta", "ar": "الواسطى", "aliases": [] },
+        { "en": "Ihnasya", "ar": "إهناسيا", "aliases": [] },
+        { "en": "Biba", "ar": "ببا", "aliases": [] },
+        { "en": "El Fashn", "ar": "الفشن", "aliases": [] },
+        { "en": "Somosta", "ar": "سمسطا", "aliases": [] }
+      ]
+    },
+    {
+      "code": "MNY", "en": "Minya", "ar": "المنيا",
+      "aliases": ["محافظة المنيا", "El Minya", "Menya", "Al Minya"],
+      "cities": [
+        { "en": "Minya", "ar": "المنيا", "aliases": [] },
+        { "en": "New Minya", "ar": "المنيا الجديدة", "aliases": [] },
+        { "en": "Mallawi", "ar": "ملوي", "aliases": [] },
+        { "en": "Samalut", "ar": "سمالوط", "aliases": [] },
+        { "en": "Maghagha", "ar": "مغاغة", "aliases": [] },
+        { "en": "Beni Mazar", "ar": "بني مزار", "aliases": [] },
+        { "en": "Abu Qurqas", "ar": "أبو قرقاص", "aliases": [] },
+        { "en": "Deir Mawas", "ar": "دير مواس", "aliases": [] },
+        { "en": "Matai", "ar": "مطاي", "aliases": [] },
+        { "en": "El Edwa", "ar": "العدوة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "AST", "en": "Asyut", "ar": "أسيوط",
+      "aliases": ["محافظة أسيوط", "Assiut", "Assiout", "Asiut"],
+      "cities": [
+        { "en": "Asyut", "ar": "أسيوط", "aliases": [] },
+        { "en": "New Asyut", "ar": "أسيوط الجديدة", "aliases": ["New Assiut"] },
+        { "en": "Dairut", "ar": "ديروط", "aliases": [] },
+        { "en": "Manfalut", "ar": "منفلوط", "aliases": [] },
+        { "en": "Abnoub", "ar": "أبنوب", "aliases": [] },
+        { "en": "Abu Tig", "ar": "أبوتيج", "aliases": ["أبو تيج"] },
+        { "en": "El Qusiya", "ar": "القوصية", "aliases": [] },
+        { "en": "Sahel Selim", "ar": "ساحل سليم", "aliases": [] },
+        { "en": "El Badari", "ar": "البداري", "aliases": [] },
+        { "en": "Sedfa", "ar": "صدفا", "aliases": [] }
+      ]
+    },
+    {
+      "code": "SHG", "en": "Sohag", "ar": "سوهاج",
+      "aliases": ["محافظة سوهاج", "Suhag", "Sohaj"],
+      "cities": [
+        { "en": "Sohag", "ar": "سوهاج", "aliases": [] },
+        { "en": "New Sohag", "ar": "سوهاج الجديدة", "aliases": [] },
+        { "en": "Akhmim", "ar": "أخميم", "aliases": [] },
+        { "en": "Girga", "ar": "جرجا", "aliases": [] },
+        { "en": "Tahta", "ar": "طهطا", "aliases": [] },
+        { "en": "El Maragha", "ar": "المراغة", "aliases": [] },
+        { "en": "Tima", "ar": "طما", "aliases": [] },
+        { "en": "El Balyana", "ar": "البلينا", "aliases": [] },
+        { "en": "El Monshah", "ar": "المنشاة", "aliases": [] },
+        { "en": "Juhayna", "ar": "جهينة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "QNA", "en": "Qena", "ar": "قنا",
+      "aliases": ["محافظة قنا", "Kena", "Qina"],
+      "cities": [
+        { "en": "Qena", "ar": "قنا", "aliases": [] },
+        { "en": "Nag Hammadi", "ar": "نجع حمادي", "aliases": [] },
+        { "en": "Qus", "ar": "قوص", "aliases": [] },
+        { "en": "Deshna", "ar": "دشنا", "aliases": [] },
+        { "en": "Abu Tesht", "ar": "أبوتشت", "aliases": ["أبو تشت"] },
+        { "en": "Farshut", "ar": "فرشوط", "aliases": [] },
+        { "en": "Naqada", "ar": "نقادة", "aliases": [] },
+        { "en": "Qift", "ar": "قفط", "aliases": [] },
+        { "en": "El Waqf", "ar": "الوقف", "aliases": [] }
+      ]
+    },
+    {
+      "code": "LXR", "en": "Luxor", "ar": "الأقصر",
+      "aliases": ["محافظة الأقصر", "اقصر", "El Uqsur"],
+      "cities": [
+        { "en": "Luxor", "ar": "الأقصر", "aliases": [] },
+        { "en": "Esna", "ar": "إسنا", "aliases": [] },
+        { "en": "Armant", "ar": "أرمنت", "aliases": [] },
+        { "en": "El Tod", "ar": "الطود", "aliases": [] },
+        { "en": "El Bayadiya", "ar": "البياضية", "aliases": [] }
+      ]
+    },
+    {
+      "code": "ASN", "en": "Aswan", "ar": "أسوان",
+      "aliases": ["محافظة أسوان", "Assuan"],
+      "cities": [
+        { "en": "Aswan", "ar": "أسوان", "aliases": [] },
+        { "en": "Kom Ombo", "ar": "كوم أمبو", "aliases": [] },
+        { "en": "Edfu", "ar": "إدفو", "aliases": ["Idfu"] },
+        { "en": "Daraw", "ar": "دراو", "aliases": [] },
+        { "en": "Abu Simbel", "ar": "أبو سمبل", "aliases": [] },
+        { "en": "Nasr El Nuba", "ar": "نصر النوبة", "aliases": [] }
+      ]
+    },
+    {
+      "code": "RSE", "en": "Red Sea", "ar": "البحر الأحمر",
+      "aliases": ["محافظة البحر الأحمر", "Red Sea Governorate"],
+      "cities": [
+        { "en": "Hurghada", "ar": "الغردقة", "aliases": ["Ghardaqa"] },
+        { "en": "El Gouna", "ar": "الجونة", "aliases": ["Gouna"] },
+        { "en": "Safaga", "ar": "سفاجا", "aliases": [] },
+        { "en": "El Quseir", "ar": "القصير", "aliases": ["Quseir"] },
+        { "en": "Marsa Alam", "ar": "مرسى علم", "aliases": [] },
+        { "en": "Ras Gharib", "ar": "رأس غارب", "aliases": [] },
+        { "en": "Shalateen", "ar": "الشلاتين", "aliases": [] }
+      ]
+    },
+    {
+      "code": "WAD", "en": "New Valley", "ar": "الوادي الجديد",
+      "aliases": ["محافظة الوادي الجديد", "El Wadi El Gedid", "Wadi El Gedid"],
+      "cities": [
+        { "en": "Kharga", "ar": "الخارجة", "aliases": ["El Kharga"] },
+        { "en": "Dakhla", "ar": "الداخلة", "aliases": ["El Dakhla"] },
+        { "en": "Farafra", "ar": "الفرافرة", "aliases": ["El Farafra"] }
+      ]
+    },
+    {
+      "code": "MAT", "en": "Matrouh", "ar": "مطروح",
+      "aliases": ["محافظة مطروح", "Matruh", "Marsa Matrouh Governorate"],
+      "cities": [
+        { "en": "Marsa Matrouh", "ar": "مرسى مطروح", "aliases": ["Marsa Matruh"] },
+        { "en": "El Alamein", "ar": "العلمين", "aliases": ["Alamein"] },
+        { "en": "New Alamein", "ar": "العلمين الجديدة", "aliases": ["New El Alamein"] },
+        { "en": "El Dabaa", "ar": "الضبعة", "aliases": ["Dabaa"] },
+        { "en": "Sidi Abdel Rahman", "ar": "سيدي عبد الرحمن", "aliases": [] },
+        { "en": "El Hammam", "ar": "الحمام", "aliases": [] },
+        { "en": "Siwa", "ar": "سيوة", "aliases": [] },
+        { "en": "El Sallum", "ar": "السلوم", "aliases": ["Sallum"] }
+      ]
+    },
+    {
+      "code": "SIN", "en": "North Sinai", "ar": "شمال سيناء",
+      "aliases": ["محافظة شمال سيناء"],
+      "cities": [
+        { "en": "Arish", "ar": "العريش", "aliases": ["El Arish"] },
+        { "en": "Sheikh Zuweid", "ar": "الشيخ زويد", "aliases": [] },
+        { "en": "Rafah", "ar": "رفح", "aliases": [] },
+        { "en": "Bir al-Abd", "ar": "بئر العبد", "aliases": [] }
+      ]
+    },
+    {
+      "code": "JS", "en": "South Sinai", "ar": "جنوب سيناء",
+      "aliases": ["محافظة جنوب سيناء"],
+      "cities": [
+        { "en": "Sharm El Sheikh", "ar": "شرم الشيخ", "aliases": ["Sharm"] },
+        { "en": "Dahab", "ar": "دهب", "aliases": [] },
+        { "en": "El Tor", "ar": "الطور", "aliases": ["Tor Sinai", "طور سيناء"] },
+        { "en": "Nuweiba", "ar": "نويبع", "aliases": [] },
+        { "en": "Saint Catherine", "ar": "سانت كاترين", "aliases": [] },
+        { "en": "Ras Sudr", "ar": "رأس سدر", "aliases": [] },
+        { "en": "Taba", "ar": "طابا", "aliases": [] }
+      ]
+    }
+  ]
+}

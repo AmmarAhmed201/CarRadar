@@ -1,3 +1,8 @@
+using CarRadar.Listings;
+using CarRadar.Locations;
+using CarRadar.ScrapeRuns;
+using CarRadar.Sources;
+using CarRadar.Vehicles;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
@@ -21,7 +26,18 @@ public class CarRadarDbContext :
     AbpDbContext<CarRadarDbContext>,
     IIdentityDbContext
 {
-    /* Add DbSet properties for your Aggregate Roots / Entities here. */
+    public DbSet<Source> Sources { get; set; }
+    public DbSet<Listing> Listings { get; set; }
+    public DbSet<ListingPriceHistory> ListingPriceHistory { get; set; }
+    public DbSet<ListingFavorite> ListingFavorites { get; set; }
+    public DbSet<ListingNote> ListingNotes { get; set; }
+    public DbSet<ScrapeRun> ScrapeRuns { get; set; }
+    public DbSet<Governorate> Governorates { get; set; }
+    public DbSet<City> Cities { get; set; }
+    public DbSet<LocationAlias> LocationAliases { get; set; }
+    public DbSet<CarMake> CarMakes { get; set; }
+    public DbSet<CarModel> CarModels { get; set; }
+    public DbSet<VehicleAlias> VehicleAliases { get; set; }
 
 
     #region Entities from the modules
@@ -70,13 +86,6 @@ public class CarRadarDbContext :
         builder.ConfigureOpenIddict();
         builder.ConfigureBlobStoring();
 
-        /* Configure your own tables/entities inside here */
-
-        //builder.Entity<YourEntity>(b =>
-        //{
-        //    b.ToTable(CarRadarConsts.DbTablePrefix + "YourEntities", CarRadarConsts.DbSchema);
-        //    b.ConfigureByConvention(); //auto configure for the base class props
-        //    //...
-        //});
+        builder.ConfigureCarRadar();
     }
 }

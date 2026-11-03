@@ -1,0 +1,248 @@
+{
+  "makes": [
+    { "en": "Hyundai", "ar": "هيونداي", "aliases": ["هيونداى", "هيوندا", "هيونداي موتور", "Hundai", "Hyundia"], "models": [
+      { "en": "Elantra", "ar": "النترا", "aliases": ["إلنترا", "الانترا", "Elantra HD", "Elantra AD", "Elantra MD", "Elantra CN7", "النترا HD", "النترا AD", "النترا MD", "النترا CN7"] },
+      { "en": "Accent", "ar": "أكسنت", "aliases": ["اكسنت", "أكسينت", "Accent RB", "Accent HCI", "اكسنت RB", "اكسنت HCI"] },
+      { "en": "Verna", "ar": "فيرنا", "aliases": [] },
+      { "en": "i10", "ar": "آي 10", "aliases": ["i 10", "اي 10", "جراند i10", "Grand i10"] },
+      { "en": "i20", "ar": "آي 20", "aliases": ["i 20", "اي 20"] },
+      { "en": "i30", "ar": "آي 30", "aliases": ["i 30", "اي 30"] },
+      { "en": "Matrix", "titleSafe": false, "ar": "ماتريكس", "aliases": [] },
+      { "en": "Getz", "ar": "جيتز", "aliases": [] },
+      { "en": "Tucson", "ar": "توسان", "aliases": ["توسون", "Tuscon"] },
+      { "en": "Creta", "ar": "كريتا", "aliases": [] },
+      { "en": "Santa Fe", "ar": "سانتافي", "aliases": ["سانتا في", "Santafe"] },
+      { "en": "Sonata", "ar": "سوناتا", "aliases": [] },
+      { "en": "Avante", "ar": "أفانتي", "aliases": ["افانتي"] },
+      { "en": "Bayon", "ar": "بايون", "aliases": [] }
+    ]},
+    { "en": "Kia", "ar": "كيا", "aliases": ["Kia Motors"], "models": [
+      { "en": "Cerato", "ar": "سيراتو", "aliases": ["Forte"] },
+      { "en": "Rio", "titleSafe": false, "ar": "ريو", "aliases": [] },
+      { "en": "Picanto", "ar": "بيكانتو", "aliases": [] },
+      { "en": "Sportage", "ar": "سبورتاج", "aliases": ["سبورتيج"] },
+      { "en": "Sorento", "ar": "سورينتو", "aliases": [] },
+      { "en": "Pegas", "titleSafe": false, "ar": "بيجاس", "aliases": [] },
+      { "en": "Sephia", "ar": "سيفيا", "aliases": [] },
+      { "en": "Carens", "ar": "كارينز", "aliases": [] },
+      { "en": "Soul", "titleSafe": false, "ar": "سول", "aliases": [] },
+      { "en": "Xceed", "ar": "إكسيد", "aliases": ["اكسيد"] },
+      { "en": "Sonet", "ar": "سونيت", "aliases": [] }
+    ]},
+    { "en": "Toyota", "ar": "تويوتا", "aliases": [], "models": [
+      { "en": "Corolla", "ar": "كورولا", "aliases": [] },
+      { "en": "Yaris", "ar": "ياريس", "aliases": [] },
+      { "en": "Camry", "ar": "كامري", "aliases": [] },
+      { "en": "Fortuner", "ar": "فورتشنر", "aliases": [] },
+      { "en": "Hilux", "ar": "هايلوكس", "aliases": [] },
+      { "en": "RAV4", "ar": "راف 4", "aliases": ["RAV 4", "راف فور"] },
+      { "en": "Rush", "titleSafe": false, "ar": "راش", "aliases": [] },
+      { "en": "Belta", "ar": "بيلتا", "aliases": [] },
+      { "en": "C-HR", "ar": "سي اتش ار", "aliases": ["CHR"] },
+      { "en": "Land Cruiser", "ar": "لاند كروزر", "aliases": [] }
+    ]},
+    { "en": "Nissan", "ar": "نيسان", "aliases": [], "models": [
+      { "en": "Sunny", "titleSafe": false, "ar": "صني", "aliases": ["سني"] },
+      { "en": "Sentra", "ar": "سنترا", "aliases": [] },
+      { "en": "Tiida", "ar": "تيدا", "aliases": [] },
+      { "en": "Qashqai", "ar": "قشقاي", "aliases": ["Qashqay"] },
+      { "en": "Juke", "ar": "جوك", "aliases": [] },
+      { "en": "X-Trail", "ar": "إكس تريل", "aliases": ["X Trail", "اكس تريل", "Xtrail"] },
+      { "en": "Patrol", "titleSafe": false, "ar": "باترول", "aliases": [] }
+    ]},
+    { "en": "Chevrolet", "ar": "شيفروليه", "aliases": ["شيفرولية", "شيفروليت", "شفروليه", "شيفرولي", "Chevy"], "models": [
+      { "en": "Lanos", "ar": "لانوس", "aliases": [] },
+      { "en": "Aveo", "ar": "أفيو", "aliases": ["افيو"] },
+      { "en": "Optra", "ar": "أوبترا", "aliases": ["اوبترا"] },
+      { "en": "Cruze", "titleSafe": false, "ar": "كروز", "aliases": [] },
+      { "en": "Captiva", "ar": "كابتيفا", "aliases": [] },
+      { "en": "Spark", "titleSafe": false, "ar": "سبارك", "aliases": [] },
+      { "en": "Malibu", "ar": "ماليبو", "aliases": [] }
+    ]},
+    { "en": "Daewoo", "ar": "دايو", "aliases": ["دايوو", "Daewo"], "models": [
+      { "en": "Lanos", "ar": "لانوس", "aliases": [] },
+      { "en": "Nubira", "ar": "نوبيرا", "aliases": [] },
+      { "en": "Matiz", "ar": "ماتيز", "aliases": [] },
+      { "en": "Cielo", "ar": "سيلو", "aliases": [] }
+    ]},
+    { "en": "Renault", "ar": "رينو", "aliases": ["رينوه"], "models": [
+      { "en": "Logan", "titleSafe": false, "ar": "لوجان", "aliases": [] },
+      { "en": "Megane", "ar": "ميجان", "aliases": [] },
+      { "en": "Fluence", "ar": "فلوانس", "aliases": ["فلونس"] },
+      { "en": "Duster", "ar": "داستر", "aliases": [] },
+      { "en": "Sandero", "ar": "ساندرو", "aliases": ["سانديرو", "Sandero Stepway", "Stepway"] },
+      { "en": "Clio", "ar": "كليو", "aliases": [] },
+      { "en": "Kadjar", "ar": "كادجار", "aliases": [] },
+      { "en": "Taliant", "ar": "تاليانت", "aliases": [] }
+    ]},
+    { "en": "Peugeot", "ar": "بيجو", "aliases": ["بيچو"], "models": [
+      { "en": "301", "ar": "301", "aliases": [] },
+      { "en": "405", "ar": "405", "aliases": [] },
+      { "en": "406", "ar": "406", "aliases": [] },
+      { "en": "508", "ar": "508", "aliases": [] },
+      { "en": "206", "ar": "206", "aliases": [] },
+      { "en": "207", "ar": "207", "aliases": [] },
+      { "en": "208", "ar": "208", "aliases": [] },
+      { "en": "307", "ar": "307", "aliases": [] },
+      { "en": "2008", "ar": "2008", "aliases": [] },
+      { "en": "3008", "ar": "3008", "aliases": [] },
+      { "en": "5008", "ar": "5008", "aliases": [] }
+    ]},
+    { "en": "Fiat", "ar": "فيات", "aliases": [], "models": [
+      { "en": "128", "ar": "128", "aliases": [] },
+      { "en": "131", "ar": "131", "aliases": [] },
+      { "en": "Tipo", "ar": "تيبو", "aliases": [] },
+      { "en": "Shahin", "ar": "شاهين", "aliases": [] },
+      { "en": "Punto", "ar": "بونتو", "aliases": [] },
+      { "en": "Uno", "titleSafe": false, "ar": "أونو", "aliases": ["اونو"] },
+      { "en": "Siena", "titleSafe": false, "ar": "سيينا", "aliases": [] },
+      { "en": "500", "ar": "500", "aliases": [] },
+      { "en": "500X", "ar": "500X", "aliases": [] }
+    ]},
+    { "en": "Mitsubishi", "ar": "ميتسوبيشي", "aliases": ["متسوبيشي", "ميتسوبيشى"], "models": [
+      { "en": "Lancer", "ar": "لانسر", "aliases": ["لانسر شارك", "Lancer Shark", "لانسر بوما"] },
+      { "en": "Attrage", "ar": "أتراج", "aliases": ["اتراج"] },
+      { "en": "Mirage", "titleSafe": false, "ar": "ميراج", "aliases": [] },
+      { "en": "Pajero", "ar": "باجيرو", "aliases": [] },
+      { "en": "Eclipse Cross", "titleSafe": false, "ar": "إكليبس كروس", "aliases": ["Eclipse"] },
+      { "en": "Xpander", "ar": "إكسباندر", "aliases": ["اكسباندر"] },
+      { "en": "Outlander", "ar": "أوتلاندر", "aliases": ["اوتلاندر"] }
+    ]},
+    { "en": "Skoda", "ar": "سكودا", "aliases": [], "models": [
+      { "en": "Octavia", "ar": "أوكتافيا", "aliases": ["اوكتافيا", "Octavia A5", "Octavia A7", "Octavia A8"] },
+      { "en": "Fabia", "ar": "فابيا", "aliases": [] },
+      { "en": "Rapid", "titleSafe": false, "ar": "رابيد", "aliases": [] },
+      { "en": "Kodiaq", "ar": "كودياك", "aliases": [] },
+      { "en": "Kamiq", "ar": "كاميك", "aliases": [] },
+      { "en": "Karoq", "ar": "كاروك", "aliases": [] },
+      { "en": "Superb", "titleSafe": false, "ar": "سوبيرب", "aliases": [] }
+    ]},
+    { "en": "Volkswagen", "ar": "فولكس فاجن", "aliases": ["فولكس", "فولكسفاجن", "VW"], "models": [
+      { "en": "Golf", "titleSafe": false, "ar": "جولف", "aliases": [] },
+      { "en": "Passat", "ar": "باسات", "aliases": [] },
+      { "en": "Jetta", "ar": "جيتا", "aliases": [] },
+      { "en": "Polo", "titleSafe": false, "ar": "بولو", "aliases": [] },
+      { "en": "Tiguan", "ar": "تيجوان", "aliases": [] },
+      { "en": "Beetle", "titleSafe": false, "ar": "بيتل", "aliases": ["خنفسة"] }
+    ]},
+    { "en": "Opel", "ar": "أوبل", "aliases": ["اوبل", "اوبيل"], "models": [
+      { "en": "Astra", "ar": "أسترا", "aliases": ["استرا"] },
+      { "en": "Corsa", "ar": "كورسا", "aliases": [] },
+      { "en": "Vectra", "ar": "فيكترا", "aliases": [] },
+      { "en": "Insignia", "ar": "إنسيجنيا", "aliases": [] },
+      { "en": "Mokka", "ar": "موكا", "aliases": [] },
+      { "en": "Grandland", "ar": "جراندلاند", "aliases": [] },
+      { "en": "Crossland", "ar": "كروسلاند", "aliases": [] }
+    ]},
+    { "en": "Suzuki", "ar": "سوزوكي", "aliases": ["سوزوكى"], "models": [
+      { "en": "Swift", "titleSafe": false, "ar": "سويفت", "aliases": [] },
+      { "en": "Alto", "titleSafe": false, "ar": "ألتو", "aliases": ["التو"] },
+      { "en": "Maruti", "ar": "ماروتي", "aliases": [] },
+      { "en": "Ciaz", "ar": "سياز", "aliases": [] },
+      { "en": "Dzire", "ar": "ديزاير", "aliases": [] },
+      { "en": "Ertiga", "ar": "إرتيجا", "aliases": ["ارتيجا"] },
+      { "en": "Celerio", "ar": "سيليريو", "aliases": [] },
+      { "en": "Vitara", "ar": "فيتارا", "aliases": [] },
+      { "en": "S-Presso", "ar": "إس بريسو", "aliases": ["S Presso", "اس بريسو"] }
+    ]},
+    { "en": "MG", "ar": "إم جي", "aliases": ["ام جي", "MG Motor"], "models": [
+      { "en": "MG5", "ar": "إم جي 5", "aliases": ["MG 5", "ام جي 5"] },
+      { "en": "MG6", "ar": "إم جي 6", "aliases": ["MG 6", "ام جي 6"] },
+      { "en": "ZS", "ar": "زد إس", "aliases": ["MG ZS"] },
+      { "en": "RX5", "ar": "آر إكس 5", "aliases": ["RX 5"] },
+      { "en": "HS", "ar": "إتش إس", "aliases": ["MG HS"] }
+    ]},
+    { "en": "Chery", "ar": "شيري", "aliases": ["شيرى"], "models": [
+      { "en": "Tiggo", "ar": "تيجو", "aliases": ["Tiggo 3", "Tiggo 4", "Tiggo 7", "Tiggo 8", "تيجو 3", "تيجو 4", "تيجو 7", "تيجو 8"] },
+      { "en": "Arrizo", "ar": "أريزو", "aliases": ["اريزو", "Arrizo 5", "اريزو 5"] },
+      { "en": "Envy", "titleSafe": false, "ar": "إنفي", "aliases": ["انفي"] },
+      { "en": "QQ", "ar": "كيو كيو", "aliases": [] }
+    ]},
+    { "en": "Speranza", "ar": "سبيرانزا", "aliases": ["سبرانزا"], "models": [
+      { "en": "A113", "ar": "A113", "aliases": [] },
+      { "en": "A620", "ar": "A620", "aliases": [] },
+      { "en": "A516", "ar": "A516", "aliases": [] }
+    ]},
+    { "en": "BYD", "ar": "بي واي دي", "aliases": [], "models": [
+      { "en": "F3", "ar": "F3", "aliases": [] },
+      { "en": "L3", "ar": "L3", "aliases": [] }
+    ]},
+    { "en": "Geely", "ar": "جيلي", "aliases": ["جيلى"], "models": [
+      { "en": "Emgrand", "ar": "إمجراند", "aliases": ["امجراند", "Emgrand 7", "امجراند 7"] },
+      { "en": "Pandino", "ar": "باندينو", "aliases": [] },
+      { "en": "Coolray", "ar": "كولراي", "aliases": [] }
+    ]},
+    { "en": "Honda", "ar": "هوندا", "aliases": [], "models": [
+      { "en": "Civic", "titleSafe": false, "ar": "سيفيك", "aliases": [] },
+      { "en": "Accord", "titleSafe": false, "ar": "أكورد", "aliases": ["اكورد"] },
+      { "en": "City", "titleSafe": false, "ar": "سيتي", "aliases": [] },
+      { "en": "CR-V", "ar": "سي آر في", "aliases": ["CRV"] },
+      { "en": "Jazz", "titleSafe": false, "ar": "جاز", "aliases": [] }
+    ]},
+    { "en": "Mazda", "ar": "مازدا", "aliases": [], "models": [
+      { "en": "3", "ar": "3", "aliases": ["Mazda 3", "Mazda3", "مازدا 3"] },
+      { "en": "6", "ar": "6", "aliases": ["Mazda 6", "Mazda6", "مازدا 6"] },
+      { "en": "323", "ar": "323", "aliases": [] },
+      { "en": "CX-5", "ar": "سي اكس 5", "aliases": ["CX5", "CX 5"] }
+    ]},
+    { "en": "Seat", "ar": "سيات", "aliases": [], "models": [
+      { "en": "Ibiza", "ar": "إبيزا", "aliases": ["ابيزا"] },
+      { "en": "Leon", "titleSafe": false, "ar": "ليون", "aliases": [] },
+      { "en": "Toledo", "titleSafe": false, "ar": "توليدو", "aliases": [] },
+      { "en": "Arona", "ar": "أرونا", "aliases": ["ارونا"] },
+      { "en": "Ateca", "ar": "أتيكا", "aliases": ["اتيكا"] }
+    ]},
+    { "en": "Lada", "ar": "لادا", "aliases": [], "models": [
+      { "en": "2107", "ar": "2107", "aliases": [] },
+      { "en": "Granta", "ar": "جرانتا", "aliases": [] },
+      { "en": "Vesta", "titleSafe": false, "ar": "فيستا", "aliases": [] },
+      { "en": "Niva", "titleSafe": false, "ar": "نيفا", "aliases": [] }
+    ]},
+    { "en": "Proton", "ar": "بروتون", "aliases": [], "models": [
+      { "en": "Saga", "titleSafe": false, "ar": "ساجا", "aliases": [] },
+      { "en": "Gen-2", "ar": "جين 2", "aliases": ["Gen 2", "Gen2"] },
+      { "en": "Persona", "titleSafe": false, "ar": "بيرسونا", "aliases": [] }
+    ]},
+    { "en": "Citroen", "ar": "ستروين", "aliases": ["سيتروين", "ستروان", "Citroën"], "models": [
+      { "en": "C4", "ar": "C4", "aliases": ["سي 4"] },
+      { "en": "C-Elysee", "ar": "سي إليزيه", "aliases": ["C Elysee", "Elysee", "اليزيه"] },
+      { "en": "C3", "ar": "C3", "aliases": ["سي 3"] },
+      { "en": "C5", "ar": "C5", "aliases": [] }
+    ]},
+    { "en": "Ford", "ar": "فورد", "aliases": [], "models": [
+      { "en": "Focus", "titleSafe": false, "ar": "فوكس", "aliases": [] },
+      { "en": "Fiesta", "ar": "فييستا", "aliases": ["فيستا فورد"] },
+      { "en": "Fusion", "titleSafe": false, "ar": "فيوجن", "aliases": [] },
+      { "en": "Kuga", "ar": "كوجا", "aliases": [] },
+      { "en": "EcoSport", "ar": "إيكو سبورت", "aliases": ["Eco Sport", "ايكو سبورت"] }
+    ]},
+    { "en": "Mercedes-Benz", "ar": "مرسيدس", "aliases": ["Mercedes", "مرسيدس بنز", "Benz"], "models": [
+      { "en": "C-Class", "ar": "سي كلاس", "aliases": ["C Class", "C180", "C200", "C 180", "C 200"] },
+      { "en": "E-Class", "ar": "إي كلاس", "aliases": ["E Class", "E200", "E180", "E 200", "E 180"] },
+      { "en": "A-Class", "ar": "إيه كلاس", "aliases": ["A Class", "A200", "A 200"] },
+      { "en": "GLA", "ar": "GLA", "aliases": [] },
+      { "en": "GLC", "ar": "GLC", "aliases": [] }
+    ]},
+    { "en": "BMW", "ar": "بي إم دبليو", "aliases": ["بي ام دبليو", "بى ام"], "models": [
+      { "en": "1 Series", "ar": "الفئة الأولى", "aliases": ["116i", "118i"] },
+      { "en": "3 Series", "ar": "الفئة الثالثة", "aliases": ["316i", "318i", "320i"] },
+      { "en": "5 Series", "ar": "الفئة الخامسة", "aliases": ["520i", "523i", "528i"] },
+      { "en": "X1", "ar": "X1", "aliases": [] },
+      { "en": "X3", "ar": "X3", "aliases": [] }
+    ]},
+    { "en": "Jeep", "titleSafe": false, "ar": "جيب", "aliases": [], "models": [
+      { "en": "Cherokee", "ar": "شيروكي", "aliases": [] },
+      { "en": "Grand Cherokee", "ar": "جراند شيروكي", "aliases": [] },
+      { "en": "Wrangler", "ar": "رانجلر", "aliases": [] },
+      { "en": "Renegade", "ar": "رينيجيد", "aliases": [] }
+    ]},
+    { "en": "Haval", "ar": "هافال", "aliases": [], "models": [
+      { "en": "H6", "ar": "H6", "aliases": [] },
+      { "en": "Jolion", "ar": "جوليون", "aliases": [] }
+    ]},
+    { "en": "Jetour", "ar": "جيتور", "aliases": [], "models": [
+      { "en": "X70", "ar": "X70", "aliases": [] },
+      { "en": "Dashing", "titleSafe": false, "ar": "داشينج", "aliases": [] }
+    ]}
+  ]
+}
