@@ -1,0 +1,109 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXLiteTheme": {
+      "version": "5.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.Account": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.Identity": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "10.7.0",
+      "isInstalled": true,
+      "creationTime": "11/03/2026 10:02:19 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {}
+    }
+  },
+  "packages": {
+    "CarRadar.Application": {
+      "path": "src/CarRadar.Application/CarRadar.Application.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.Application.Tests": {
+      "path": "test/CarRadar.Application.Tests/CarRadar.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "CarRadar.Domain.Shared": {
+      "path": "src/CarRadar.Domain.Shared/CarRadar.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.Application.Contracts": {
+      "path": "src/CarRadar.Application.Contracts/CarRadar.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.HttpApi": {
+      "path": "src/CarRadar.HttpApi/CarRadar.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.HttpApi.Client": {
+      "path": "src/CarRadar.HttpApi.Client/CarRadar.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.EntityFrameworkCore.Tests": {
+      "path": "test/CarRadar.EntityFrameworkCore.Tests/CarRadar.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "CarRadar.EntityFrameworkCore": {
+      "path": "src/CarRadar.EntityFrameworkCore/CarRadar.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.TestBase": {
+      "path": "test/CarRadar.TestBase/CarRadar.TestBase.abppkg",
+      "folder": "test"
+    },
+    "CarRadar.Domain.Tests": {
+      "path": "test/CarRadar.Domain.Tests/CarRadar.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "CarRadar.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/CarRadar.HttpApi.Client.ConsoleTestApp/CarRadar.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "CarRadar.DbMigrator": {
+      "path": "src/CarRadar.DbMigrator/CarRadar.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.HttpApi.Host": {
+      "path": "src/CarRadar.HttpApi.Host/CarRadar.HttpApi.Host.abppkg",
+      "folder": "src"
+    },
+    "CarRadar.Domain": {
+      "path": "src/CarRadar.Domain/CarRadar.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+    <Folder Name="/src/">
+        <Project Path="src/CarRadar.Domain/CarRadar.Domain.csproj" />
+        <Project Path="src/CarRadar.Application/CarRadar.Application.csproj" />
+        <Project Path="src/CarRadar.EntityFrameworkCore/CarRadar.EntityFrameworkCore.csproj" />
+        <Project Path="src/CarRadar.Domain.Shared/CarRadar.Domain.Shared.csproj" />
+        <Project Path="src/CarRadar.Application.Contracts/CarRadar.Application.Contracts.csproj" />
+        <Project Path="src/CarRadar.HttpApi/CarRadar.HttpApi.csproj" />
+        <Project Path="src/CarRadar.HttpApi.Client/CarRadar.HttpApi.Client.csproj" />
+        <Project Path="src/CarRadar.HttpApi.Host/CarRadar.HttpApi.Host.csproj" />
+        <Project Path="src/CarRadar.DbMigrator/CarRadar.DbMigrator.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/CarRadar.Application.Tests/CarRadar.Application.Tests.csproj" />
+        <Project Path="test/CarRadar.EntityFrameworkCore.Tests/CarRadar.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/CarRadar.TestBase/CarRadar.TestBase.csproj" />
+        <Project Path="test/CarRadar.Domain.Tests/CarRadar.Domain.Tests.csproj" />
+        <Project Path="test/CarRadar.HttpApi.Client.ConsoleTestApp/CarRadar.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>
