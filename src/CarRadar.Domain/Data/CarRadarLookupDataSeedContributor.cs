@@ -153,21 +153,22 @@ public class CarRadarLookupDataSeedContributor : IDataSeedContributor, ITransien
 
     private async Task SeedSourcesAsync()
     {
+        // Biddex shows about 12 ads per result page (some 50 pages today), so it gets more room than the default.
         var known = new[]
         {
-            (SourceNames.Manual, "manual", SourceStrategy.Html, false),
-            (SourceNames.Biddex, "https://www.biddex.com/ar/cars/used", SourceStrategy.JsonLd, true),
-            (SourceNames.CarSemsar, "https://www.carsemsar.com/en/egypt", SourceStrategy.Html, true),
-            (SourceNames.Dubizzle, "https://www.dubizzle.com.eg/en/vehicles/cars-for-sale/", SourceStrategy.Headless, true),
-            (SourceNames.Hatla2ee, "https://eg.hatla2ee.com/en/car", SourceStrategy.Headless, true),
-            (SourceNames.ContactCars, "https://www.contactcars.com/en/used-cars", SourceStrategy.Headless, true)
+            (SourceNames.Manual, "manual", SourceStrategy.Html, false, 1),
+            (SourceNames.Biddex, "https://www.biddex.com/ar/cars/used", SourceStrategy.JsonLd, true, 80),
+            (SourceNames.CarSemsar, "https://www.carsemsar.com/en/egypt", SourceStrategy.Html, true, 20),
+            (SourceNames.Dubizzle, "https://www.dubizzle.com.eg/en/vehicles/cars-for-sale/", SourceStrategy.Headless, true, 20),
+            (SourceNames.Hatla2ee, "https://eg.hatla2ee.com/en/car", SourceStrategy.Headless, true, 20),
+            (SourceNames.ContactCars, "https://www.contactcars.com/en/used-cars", SourceStrategy.Headless, true, 20)
         };
 
-        foreach (var (name, baseUrl, strategy, enabled) in known)
+        foreach (var (name, baseUrl, strategy, enabled, maxPages) in known)
         {
             if (!await _sources.AnyAsync(s => s.Name == name))
             {
-                await _sources.InsertAsync(await _sourceManager.CreateAsync(name, baseUrl, strategy, isEnabled: enabled), autoSave: true);
+                await _sources.InsertAsync(await _sourceManager.CreateAsync(name, baseUrl, strategy, isEnabled: enabled, maxPages: maxPages), autoSave: true);
             }
         }
     }

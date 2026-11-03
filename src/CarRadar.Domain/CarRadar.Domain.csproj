@@ -19,6 +19,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="CarRadar.Domain.Tests" />
     <InternalsVisibleTo Include="CarRadar.EntityFrameworkCore.Tests" />
+    <InternalsVisibleTo Include="CarRadar.Scraping.Tests" />
   </ItemGroup>
 
   <ItemGroup>

@@ -29,8 +29,22 @@ public class ScrapeProgress
     /// </summary>
     public bool ReachedEnd { get; set; }
 
+    /// <summary>
+    /// Set when the site started refusing us part-way (403/429 that did not clear, robots.txt). The adapter stops,
+    /// returns what it already read, and the run is kept but never counts as complete.
+    /// </summary>
+    public string? BlockedReason { get; set; }
+
+    /// <summary>
+    /// Ads the result pages listed but whose own page could not be read. They are on the site, so they must not
+    /// count as missed even though the run has no data for them.
+    /// </summary>
+    public HashSet<string> UnreadListingUrls { get; } = new(StringComparer.Ordinal);
+
     public List<string> PageErrors { get; } = new();
 
     public void AddPageError(string url, Exception exception) =>
-        PageErrors.Add($"{url}: {exception.GetType().Name}: {exception.Message}");
+        AddPageError(url, $"{exception.GetType().Name}: {exception.Message}");
+
+    public void AddPageError(string url, string message) => PageErrors.Add($"{url}: {message}");
 }

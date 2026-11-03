@@ -39,6 +39,10 @@ using Volo.Abp.OpenIddict;
 using Volo.Abp.Swashbuckle;
 using Volo.Abp.Studio.Client.AspNetCore;
 using Volo.Abp.Security.Claims;
+using CarRadar.Permissions;
+using Hangfire;
+using Hangfire.PostgreSql;
+using Volo.Abp.Hangfire;
 
 namespace CarRadar;
 
@@ -50,6 +54,7 @@ namespace CarRadar;
     typeof(AbpAspNetCoreMultiTenancyModule),
     typeof(CarRadarApplicationModule),
     typeof(CarRadarEntityFrameworkCoreModule),
+    typeof(CarRadarScrapingModule),
     typeof(AbpAccountWebOpenIddictModule),
     typeof(AbpSwashbuckleModule),
     typeof(AbpAspNetCoreSerilogModule)
@@ -127,6 +132,24 @@ public class CarRadarHttpApiHostModule : AbpModule
         ConfigureSwagger(context, configuration);
         ConfigureVirtualFileSystem(context);
         ConfigureCors(context, configuration);
+        ConfigureHangfire(context, configuration);
+    }
+
+    private void ConfigureHangfire(ServiceConfigurationContext context, IConfiguration configuration)
+    {
+        context.Services.AddHangfire(config =>
+        {
+            config.UsePostgreSqlStorage(options => options.UseNpgsqlConnection(configuration.GetConnectionString("Default")));
+
+            // A failed scrape is logged as a ScrapeRun and waits for its next slot; Hangfire's default of
+            // 10 automatic retries would mean hitting the site again and again.
+            foreach (var filter in GlobalJobFilters.Filters.Where(f => f.Instance is AutomaticRetryAttribute).ToList())
+            {
+                GlobalJobFilters.Filters.Remove(filter.Instance);
+            }
+
+            config.UseFilter(new AutomaticRetryAttribute { Attempts = 0 });
+        });
     }
 
     private void ConfigureStudio(IHostEnvironment hostingEnvironment)
@@ -297,6 +320,10 @@ public class CarRadarHttpApiHostModule : AbpModule
 
             var configuration = context.ServiceProvider.GetRequiredService<IConfiguration>();
             options.OAuthClientId(configuration["AuthServer:SwaggerClientId"]);
+        });
+        app.UseAbpHangfireDashboard("/hangfire", options =>
+        {
+            options.AsyncAuthorization = new[] { new AbpHangfireAuthorizationFilter(requiredPermissionName: CarRadarPermissions.Sources.Manage) };
         });
         app.UseAuditing();
         app.UseAbpSerilogEnrichers();

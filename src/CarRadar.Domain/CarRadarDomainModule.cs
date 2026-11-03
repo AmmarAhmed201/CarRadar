@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using CarRadar.Localization;
+using CarRadar.Scraping;
 using CarRadar.MultiTenancy;
 using System;
 using Volo.Abp.Localization;
@@ -41,6 +42,8 @@ public class CarRadarDomainModule : AbpModule
         {
             options.IsEnabled = MultiTenancyConsts.IsEnabled;
         });
+
+        Configure<ScrapingOptions>(context.Services.GetConfiguration().GetSection(ScrapingOptions.SectionName));
 
 
 

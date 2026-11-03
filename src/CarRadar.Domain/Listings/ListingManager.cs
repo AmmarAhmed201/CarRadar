@@ -90,10 +90,22 @@ public class ListingManager : DomainService
     /// Counts a miss for every active listing of the source that the run did not touch (LastSeenAt before the
     /// run started). Call it only after a run that read the whole source, or ads would be retired by mistake.
     /// </summary>
-    public async Task<int> MarkUnseenAsync(Guid sourceId, DateTime runStartedAt, int missedRunsBeforeRemoved, DateTime now)
+    /// <param name="listedUrlHashes">Ads the run saw listed but could not read; they are not counted as missed.</param>
+    public async Task<int> MarkUnseenAsync(
+        Guid sourceId,
+        DateTime runStartedAt,
+        int missedRunsBeforeRemoved,
+        DateTime now,
+        IReadOnlyCollection<string>? listedUrlHashes = null)
     {
         var unseen = await _listingRepository.GetListAsync(l =>
             l.SourceId == sourceId && l.Status == ListingStatus.Active && l.LastSeenAt < runStartedAt);
+
+        if (listedUrlHashes is { Count: > 0 })
+        {
+            var listed = listedUrlHashes as ISet<string> ?? new HashSet<string>(listedUrlHashes, StringComparer.Ordinal);
+            unseen = unseen.Where(l => !listed.Contains(l.UrlHash)).ToList();
+        }
 
         var removed = 0;
         foreach (var listing in unseen)
