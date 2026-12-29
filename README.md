@@ -1,6 +1,6 @@
 # CarRadar
 
-Used-car listings in Egypt, collected every morning from public marketplaces, with their price history, in a portal with a dashboard, filters and a daily digest. Every listing links back to the original ad.
+Used-car listings in Egypt, collected on a daily schedule from public marketplaces, with their price history, in a portal with a dashboard, filters and a daily digest. Every listing links back to the original ad.
 
 `.NET 10` `ABP 10.7` `Angular 21` `PostgreSQL` `Hangfire` `Redis` `Playwright` `Docker Compose`
 
