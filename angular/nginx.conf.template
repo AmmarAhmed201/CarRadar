@@ -1,0 +1,32 @@
+# Rendered by the nginx image at start-up (envsubst): ${API_URL}, ${WEB_URL} and ${REQUIRE_HTTPS} come from
+# the container's environment. Only those variables are substituted; nginx's own $uri etc. are left alone.
+server {
+    listen       80;
+    listen  [::]:80;
+    server_name  _;
+
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Hashed bundles never change; index.html must always be fresh.
+    location ~* \.(?:js|css|woff2?|ttf|svg|png|jpg|ico)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Merged by ABP into environment.prod.ts (remoteEnv), so one image works behind any address.
+    location = /getEnvConfig {
+        default_type application/json;
+        add_header Cache-Control "no-store";
+        return 200 '{"application":{"baseUrl":"${WEB_URL}"},"oAuthConfig":{"issuer":"${API_URL}/","redirectUri":"${WEB_URL}","requireHttps":${REQUIRE_HTTPS}},"apis":{"default":{"url":"${API_URL}"},"AbpAccountPublic":{"url":"${API_URL}/"}}}';
+    }
+}

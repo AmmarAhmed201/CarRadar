@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/node_modules
+**/Logs
+**/.vs
+**/.idea
+**/*.user
+**/TestResults
+src/CarRadar.HttpApi.Host/wwwroot/libs
+angular/dist
+angular/.angular
+.git
+.env
+test

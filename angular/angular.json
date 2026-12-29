@@ -38,11 +38,6 @@
                 "glob": "web.config",
                 "input": ".",
                 "output": "."
-              },
-              {
-                "glob": "dynamic-env.json",
-                "input": ".",
-                "output": "."
               }
             ],
             "styles": [

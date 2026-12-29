@@ -45,6 +45,8 @@ using CarRadar.Timing;
 using Hangfire;
 using Hangfire.PostgreSql;
 using Volo.Abp.Hangfire;
+using Volo.Abp.Caching.StackExchangeRedis;
+using Microsoft.AspNetCore.DataProtection;
 
 namespace CarRadar;
 
@@ -57,6 +59,7 @@ namespace CarRadar;
     typeof(CarRadarApplicationModule),
     typeof(CarRadarEntityFrameworkCoreModule),
     typeof(CarRadarScrapingModule),
+    typeof(AbpCachingStackExchangeRedisModule),
     typeof(AbpAccountWebOpenIddictModule),
     typeof(AbpSwashbuckleModule),
     typeof(AbpAspNetCoreSerilogModule)
@@ -135,6 +138,22 @@ public class CarRadarHttpApiHostModule : AbpModule
         ConfigureVirtualFileSystem(context);
         ConfigureCors(context, configuration);
         ConfigureHangfire(context, configuration);
+        ConfigureDataProtection(context, configuration);
+    }
+
+    /// <summary>
+    /// In Docker the keys that protect login cookies live in a volume (DataProtection:KeysPath), so a restarted
+    /// container does not sign everyone out. Without the setting ASP.NET Core keeps its usual per-user store.
+    /// </summary>
+    private void ConfigureDataProtection(ServiceConfigurationContext context, IConfiguration configuration)
+    {
+        var keysPath = configuration["DataProtection:KeysPath"];
+        if (!string.IsNullOrWhiteSpace(keysPath))
+        {
+            context.Services.AddDataProtection()
+                .SetApplicationName("CarRadar")
+                .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+        }
     }
 
     private void ConfigureHangfire(ServiceConfigurationContext context, IConfiguration configuration)

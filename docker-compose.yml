@@ -1,0 +1,101 @@
+# CarRadar: copy .env.example to .env, set the passwords, then `docker compose up -d --build`.
+# The portal is on WEB_URL, the API (login pages, Swagger, /hangfire, /health-ui) on API_URL.
+
+name: carradar
+
+x-api-env: &api-env
+  ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB};User ID=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+  StringEncryption__DefaultPassPhrase: ${STRING_ENCRYPTION_PASSPHRASE}
+  TZ: Africa/Cairo
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Africa/Cairo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Applies migrations and seeds lookups, sources, the admin user and the OpenIddict clients, then exits.
+  # It runs on every `up`; seeding only adds what is missing.
+  migrator:
+    build:
+      context: .
+      target: migrator
+    environment:
+      <<: *api-env
+      OpenIddict__Applications__CarRadar_App__RootUrl: ${WEB_URL}
+      OpenIddict__Applications__CarRadar_Swagger__RootUrl: ${API_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      target: api
+      args:
+        OPENIDDICT_CERT_PASSPHRASE: ${OPENIDDICT_CERT_PASSPHRASE}
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      ASPNETCORE_ENVIRONMENT: Production
+      App__SelfUrl: ${API_URL}
+      App__AngularUrl: ${WEB_URL}
+      App__CorsOrigins: ${WEB_URL}
+      App__RedirectAllowedUrls: ${WEB_URL}
+      App__HealthUiCheckUrl: http://localhost:8080/health-status
+      AuthServer__Authority: ${API_URL}
+      AuthServer__RequireHttpsMetadata: ${REQUIRE_HTTPS}
+      AuthServer__CertificatePassPhrase: ${OPENIDDICT_CERT_PASSPHRASE}
+      Redis__IsEnabled: "true"
+      Redis__Configuration: redis:6379
+      Scraping__Http__UserAgent: ${SCRAPING_USER_AGENT}
+    ports:
+      - "${API_PORT}:8080"
+    volumes:
+      - data-protection:/data-protection
+      - api-logs:/app/Logs
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./angular
+    restart: unless-stopped
+    environment:
+      API_URL: ${API_URL}
+      WEB_URL: ${WEB_URL}
+      REQUIRE_HTTPS: ${REQUIRE_HTTPS}
+    ports:
+      - "${WEB_PORT}:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
+  data-protection:
+  api-logs:

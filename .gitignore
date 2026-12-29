@@ -282,3 +282,6 @@ src/CarRadar.Blazor.Server.Tiered/Logs/*
 # IdentityServer temp files
 tempkey.rsa
 tempkey.jwk
+
+# Docker compose secrets
+.env

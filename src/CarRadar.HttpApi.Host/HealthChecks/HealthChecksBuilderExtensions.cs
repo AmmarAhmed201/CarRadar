@@ -15,6 +15,7 @@ public static class HealthChecksBuilderExtensions
         // Add your health checks here
         var healthChecksBuilder = services.AddHealthChecks();
         healthChecksBuilder.AddCheck<CarRadarDatabaseCheck>("CarRadar DbContext Check", tags: new string[] { "database" });
+        healthChecksBuilder.AddCheck<CarRadarScrapingCheck>("CarRadar Scraping Check", tags: new string[] { "scraping" });
 
         services.ConfigureHealthCheckEndpoint("/health-status");
 
