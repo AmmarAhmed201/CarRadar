@@ -59,10 +59,11 @@ abstract class ChartBase {
   }
 }
 
+// The two charts need different style text: with identical inline styles in one file, `ng build` never exits.
 @Component({
   selector: 'app-new-per-day-chart',
-  template: `<div #host class="dashboard-chart" role="img" [attr.aria-label]="label()"></div>`,
-  styles: [`.dashboard-chart { width: 100%; height: 240px; }`],
+  template: `<div #host class="new-ads-chart" role="img" [attr.aria-label]="label()"></div>`,
+  styles: [`.new-ads-chart { width: 100%; height: 240px; }`],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewPerDayChartComponent extends ChartBase {
@@ -118,8 +119,8 @@ export class NewPerDayChartComponent extends ChartBase {
 
 @Component({
   selector: 'app-price-bands-chart',
-  template: `<div #host class="dashboard-chart" role="img" [attr.aria-label]="label()"></div>`,
-  styles: [`.dashboard-chart { width: 100%; height: 240px; }`],
+  template: `<div #host class="price-bands-chart" role="img" [attr.aria-label]="label()"></div>`,
+  styles: [`.price-bands-chart { width: 100%; height: 240px; }`],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PriceBandsChartComponent extends ChartBase {
