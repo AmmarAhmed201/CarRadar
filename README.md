@@ -1,10 +1,52 @@
 # CarRadar
 
-Used-car listings in Egypt, collected every morning from public marketplaces, with their price history,
-in a portal with a dashboard, filters and a daily digest. Every listing links back to the original ad.
+Used-car listings in Egypt, collected every morning from public marketplaces, with their price history, in a portal with a dashboard, filters and a daily digest. Every listing links back to the original ad.
 
-Built on ABP 10.7 (.NET 10, layered DDD), Angular 21 (Arabic RTL and English), PostgreSQL, Hangfire,
-Redis and Playwright.
+`.NET 10` `ABP 10.7` `Angular 21` `PostgreSQL` `Hangfire` `Redis` `Playwright` `Docker Compose`
+
+![Dashboard with ad counts, new ads per day, price bands and best values](docs/images/dashboard.png)
+
+**Status:** personal project. 301 tests pass (domain rules, site parsers on saved pages, and database tests on SQLite).
+
+<details>
+<summary>More screenshots</summary>
+
+![Listings with filters](docs/images/listings.png)
+
+![One ad with its price history](docs/images/price-history.png)
+
+</details>
+
+The screenshots use made-up listings.
+
+## Why it's interesting
+
+- **Messy bilingual data.** Ads mix Arabic and English spellings, units and place names. A normalizer maps them to known makes, models and cities.
+- **It never guesses.** An unclear value is stored as empty next to its raw text, and a later run never erases a good value with an empty one.
+- **It can tell a removed ad from a failed run.** Only complete runs count an ad as missing, so a blocked or interrupted run never retires listings.
+- **It is polite.** It checks robots.txt, sends one request at a time per site with delays, and ends the run on blocks, CAPTCHAs and bot checks.
+- **It finds good deals.** It compares asking prices with the median for the same make, model and year, and flags prices that look too good to be true.
+
+## How it works
+
+```mermaid
+flowchart LR
+  H[Hangfire<br>06:00 Cairo] --> R[ScrapeRunner]
+  R --> A[Site adapters]
+  A --> P[HTTP client or<br>headless Chromium]
+  A --> N[Normalizer]
+  N --> D[(PostgreSQL)]
+  D --> API[ASP.NET Core API]
+  API --> UI[Angular portal<br>Arabic and English]
+  D --> G[08:30 digest<br>e-mail and Telegram]
+```
+
+| Read this first | Why |
+|---|---|
+| `src/CarRadar.Domain/Normalization` | Turning free text into trusted values |
+| `src/CarRadar.Domain/Scraping/ScrapeRunner.cs` | Run lifecycle, partial runs and blocked sites |
+| `src/CarRadar.Domain/Listings/BestValueFinder.cs` | The pricing rule |
+| `test/CarRadar.Scraping.Tests` | Parser tests on saved pages |
 
 ## Ground rules
 
@@ -166,3 +208,7 @@ Car makes, models and their spellings, and governorates, cities and theirs, live
 - ContactCars result pages carry no location, gearbox or fuel; those stay empty.
 - Messages written by the server (run notes, digest results) are in English in the Arabic UI.
 - CarSemsar keeps very old ads; their "Updated" date is kept in the raw data.
+
+## Licence
+
+[MIT](LICENSE)
