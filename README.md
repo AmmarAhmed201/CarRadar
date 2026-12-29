@@ -4,6 +4,8 @@ Used-car listings in Egypt, collected on a daily schedule from public marketplac
 
 `.NET 10` `ABP 10.7` `Angular 21` `PostgreSQL` `Hangfire` `Redis` `Playwright` `Docker Compose`
 
+[![CI](https://github.com/AmmarAhmed201/CarRadar/actions/workflows/ci.yml/badge.svg)](https://github.com/AmmarAhmed201/CarRadar/actions/workflows/ci.yml)
+
 ![Dashboard with ad counts, new ads per day, price bands and best values](docs/images/dashboard.png)
 
 **Status:** personal project. 301 tests pass (domain rules, site parsers on saved pages, and database tests on SQLite).
