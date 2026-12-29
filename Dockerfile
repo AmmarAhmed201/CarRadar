@@ -61,7 +61,8 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
 ENTRYPOINT ["dotnet", "CarRadar.HttpApi.Host.dll"]
 
 # ---------- migrator image ----------
-FROM mcr.microsoft.com/dotnet/runtime:${DOTNET_VERSION} AS migrator
+# ABP modules pull in the ASP.NET Core shared framework, so the plain runtime image is not enough.
+FROM mcr.microsoft.com/dotnet/aspnet:${DOTNET_VERSION} AS migrator
 WORKDIR /app
 COPY --from=migrator-build /app .
 RUN mkdir -p /app/Logs && chown "$APP_UID" /app/Logs
